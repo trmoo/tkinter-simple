@@ -1,0 +1,219 @@
+/*! 🪟 tkinter 기초 실습 — © 2026 티쳐무 · 모든 권리 보유
+ *  가짜 창(tkinter) · 코드 상자 · 실행 결과 · 대화상자의 모양.
+ *  창문 공방(`tkinter/src/style.css`)에서 쓰던 규칙을 그대로 가져왔다. */
+
+@keyframes nudge { 50% { transform: translateX(-5px); } }
+
+/* ── 코드 · 실행 결과 ── */
+.code { margin: 0; background: var(--code-bg); color: var(--code-ink); border-radius: 11px; padding: 6px 0; font-family: var(--mono); font-size: 14.5px; line-height: 1.5; overflow: auto; }
+
+.code .ln { display: flex; align-items: center; padding-right: 8px; min-height: 1.5em; border-left: 4px solid transparent; }
+
+.code .gut { width: 2.2em; flex: none; text-align: right; padding-right: 9px; color: #6c7393; user-select: none; }
+
+.code .src { white-space: pre; flex: 1; }
+
+.code .ln.on { border-left-color: #ffd84a; background: rgba(255, 216, 74, .2); }
+
+.code .ln.crash { border-left-color: var(--bad); background: rgba(229, 72, 77, .32); }
+
+.code.tail { border-radius: 0 0 11px 11px; background: #2a2f45; opacity: .9; padding-top: 0; }
+
+.code.tail .src { color: #b8bdd6; }
+
+.ln-badge { flex: none; font-family: var(--font); font-size: 12px; font-weight: 800; padding: 0 .5em; border-radius: 999px; margin-left: 6px; background: var(--gold); color: #3b2a00; }
+
+.tk-kw { color: #ff9ac1; font-weight: 700; }
+
+.tk-exc { color: #ffcf6b; font-weight: 700; }
+
+.tk-str { color: #a5e8a0; }
+
+.tk-com { color: #8a90ad; font-style: italic; }
+
+.tk-fn { color: #7fd0ff; }
+
+.tk-mt { color: #9fe0ff; font-weight: 700; }
+
+.tk-num { color: #ffb38a; }
+
+.tk-nl { color: #ffd84a; font-weight: 900; }
+
+.tk-blank { background: #ffd84a; color: #3b2a00; border-radius: 4px; font-weight: 900; }
+
+.console { background: #12141d; border-radius: 11px; overflow: hidden; min-height: 0; display: flex; flex-direction: column; }
+
+.console-title { background: #262a3a; color: #c7cbe0; font-size: 12.5px; font-weight: 700; padding: 3px 10px; }
+
+.console pre { margin: 0; padding: 6px 10px; font-family: var(--mono); font-size: 14px; color: #e8eaf3; white-space: pre-wrap; word-break: break-all; overflow: auto; }
+
+.c-blank { color: #6c7393; font-style: italic; font-size: 12px; }
+
+.c-dim { color: #8a90ad; }
+
+.c-tb { color: #ffb4b4; }
+
+.c-err { color: #fff; background: var(--bad); font-weight: 800; padding: 0 .3em; border-radius: 4px; display: inline-block; }
+
+.c-ko { position: relative; display: table; margin: 8px 0 2px; padding: 4px 10px; background: #fff7dc; color: #3b2a00; border-radius: 10px; font-family: var(--font); font-size: 13.5px; font-weight: 700; white-space: normal; word-break: keep-all; }
+
+.c-ko::before { content: ''; position: absolute; top: -7px; left: 18px; border: 7px solid transparent; border-top: 0; border-bottom-color: #fff7dc; }
+
+/* ── 편집기 ── */
+.ed-block { display: flex; flex-direction: column; gap: 6px; min-height: 0; min-width: 0; }
+
+.editor-wrap { display: flex; flex-direction: column; min-width: 0; }
+
+.editor { display: flex; background: var(--code-bg); border-radius: 11px; overflow: hidden; border: 3px solid #2d3350; }
+
+.editor-wrap:has(.ed-tail .code) .editor { border-radius: 11px 11px 0 0; }
+
+.ed-gut { flex: none; width: 2.6em; overflow: hidden; padding: 6px 0; background: #191c2b; font-family: var(--mono); font-size: 14.5px; line-height: 1.5; color: #6c7393; text-align: right; }
+
+.ed-gut .g { padding-right: 8px; height: 1.5em; }
+
+.ed-gut .g.crash { background: var(--bad); color: #fff; font-weight: 800; }
+
+.ed-text { flex: 1; resize: none; border: 0; outline: none; background: transparent; color: var(--code-ink); font-family: var(--mono); font-size: 14.5px; line-height: 1.5; padding: 6px 10px; white-space: pre; overflow: auto; tab-size: 4; caret-color: #ffcf6b; }
+
+.ed-bar { display: flex; gap: 8px; align-items: center; }
+
+.ed-bar .run { font-size: 16px; }
+
+.ed-tip { margin-left: auto; font-size: 12px; color: var(--muted); }
+
+.out-slot { min-height: 0; display: flex; flex-direction: column; }
+
+.out-slot .console pre { max-height: 170px; }
+
+/* ═══════════════ 가짜 바탕 화면과 창 ═══════════════ */
+.desk { position: relative; flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; outline: none;
+  background: radial-gradient(120% 90% at 20% 10%, #cfe3ff 0%, #a9c8f5 45%, #8db3ea 100%); border: 3px solid #6f95cf; }
+
+.desk:focus-visible { box-shadow: 0 0 0 3px var(--accent); }
+
+.desk-area { position: absolute; inset: 0; }
+
+.desk-msg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; text-align: center;
+  color: #23406e; font-weight: 800; font-size: 18px; padding: 20px; }
+
+.desk-coord { position: absolute; right: 8px; top: 6px; font-family: var(--mono); font-size: 13px; font-weight: 700; color: #183156;
+  background: rgba(255, 255, 255, .75); border-radius: 8px; padding: 0 6px; pointer-events: none; }
+
+.desk-coord:empty { display: none; }
+
+.desk-wait { position: absolute; left: 8px; right: 8px; bottom: 8px; background: #fff7dc; border: 2px dashed #e7a400; border-radius: 10px;
+  padding: 5px 9px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13.5px; }
+
+.wait-chip { background: #fff; border: 1.5px solid #e7a400; border-radius: 999px; padding: 0 9px; font-weight: 700; }
+
+/* 창 — 윈도 11 모양. 크기는 Tk 의 픽셀 그대로이고, 바탕 화면이 통째로 확대한다 */
+.tkw { position: absolute; transform-origin: 0 0; background: #fff; border: 1px solid #7d8794; border-radius: 6px 6px 0 0;
+  box-shadow: 0 8px 26px rgba(10, 30, 70, .35); font-family: 'Malgun Gothic', '맑은 고딕', sans-serif; }
+
+.tkw.pop { animation: tkpop .25s ease-out; }
+
+@keyframes tkpop { 0% { filter: brightness(1.15); } 100% { filter: none; } }
+
+.tkw.flash { animation: tkflash .9s ease-in forwards; }
+
+@keyframes tkflash { 0% { opacity: 0; } 12% { opacity: 1; } 45% { opacity: 1; filter: none; } 100% { opacity: 0; filter: blur(3px); } }
+
+.tkw.ghost { opacity: .42; pointer-events: none; box-shadow: none; border-style: dashed; border-color: #e5484d; z-index: 50; }
+
+.tkw.ghost .tkw-title { background: rgba(255, 220, 220, .7); }
+
+.tkw-title { height: 31px; display: flex; align-items: center; gap: 7px; padding-left: 9px; background: #fff; border-bottom: 1px solid #e5e5e5;
+  border-radius: 6px 6px 0 0; font-size: 12px; color: #1b1b1b; user-select: none; overflow: hidden; }
+
+.tkw-icon { display: inline-flex; flex: none; }
+
+.tkw-title-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+
+.tkw-btns { display: flex; height: 100%; flex: none; }
+
+.tkw-btn { font: inherit; width: 28px; height: 100%; display: inline-flex; align-items: center; justify-content: center; border: 0; background: transparent; color: #333; font-size: 11px; padding: 0; cursor: default; }
+
+.tkw-btn.close { cursor: pointer; border-radius: 0 6px 0 0; }
+
+.tkw-btn.close:hover { background: #c42b1c; color: #fff; }
+
+.tkw-body { position: relative; }
+
+.tkw-client { position: relative; overflow: hidden; }
+
+.tkw.hung .tkw-client::after { content: '응답 없음'; position: absolute; inset: 0; background: rgba(255, 255, 255, .62); display: flex;
+  align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #444; z-index: 900; }
+
+/* 위젯 — 자리·크기는 가짜 Tk 의 셈 그대로 (box-sizing 으로 테두리를 안쪽에) */
+.tkx { position: absolute; box-sizing: border-box; display: flex; overflow: hidden; font: 12px 'Malgun Gothic', '맑은 고딕', sans-serif; white-space: pre; user-select: none; }
+
+.tkx .tk-text { white-space: pre; }
+
+.tk-button { cursor: default; }
+
+.tk-button.native { background: #e1e1e1; border: 1px solid #adadad; }
+
+.tk-button.native:hover { background: #e5f1fb; border-color: #0078d7; }
+
+.tk-button.native.pressed { background: #cce4f7; border-color: #005499; }
+
+.tk-button.pressed .tk-text { transform: translate(1px, 1px); }
+
+.tk-checkbutton, .tk-radiobutton { gap: 4px; }
+
+.tk-ind { flex: none; width: 13px; height: 13px; border: 1px solid #333; background: #fff; position: relative; }
+
+.tk-radiobutton .tk-ind { border-radius: 50%; }
+
+.tk-checkbutton .tk-ind.on::after { content: ''; position: absolute; left: 3.5px; top: .5px; width: 4px; height: 8px; border: solid #222; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+.tk-radiobutton .tk-ind.on::after { content: ''; position: absolute; left: 3px; top: 3px; width: 5px; height: 5px; border-radius: 50%; background: #222; }
+
+.tkx.dis { color: #6d6d6d !important; }
+
+.tk-input { all: unset; box-sizing: border-box; width: 100%; height: 100%; padding: 0 1px; font: 12px 'Malgun Gothic', '맑은 고딕', sans-serif; cursor: text; user-select: text; }
+
+.tk-entry:focus-within { outline: 1px solid #0078d7; outline-offset: -1px; }
+
+.tk-rows { width: 100%; overflow: hidden; }
+
+.tk-row { padding: 0 2px; white-space: pre; }
+
+.tk-svg { position: absolute; left: 0; top: 0; overflow: hidden; }
+
+.tk-svg text { white-space: pre; }
+
+/* 엑스레이 — 위젯마다 점선 테두리와 이름표 */
+.tkw-xray { position: absolute; left: 0; top: 0; pointer-events: none; z-index: 800; }
+
+.xr-box { position: absolute; box-sizing: border-box; border: 2px dashed #e5484d; }
+
+.xr-box.xr-grid { border-color: #2f6fe4; }
+
+.xr-box.xr-place { border-color: #8b5cf6; }
+
+.xr-tag { position: absolute; left: -2px; top: -2px; transform: translateY(-100%); background: #e5484d; color: #fff; font: 700 9px/1.4 var(--font);
+  padding: 0 3px; border-radius: 3px 3px 0 0; white-space: nowrap; }
+
+.xr-grid .xr-tag { background: #2f6fe4; }
+
+.xr-place .xr-tag { background: #8b5cf6; }
+
+/* 바탕 화면 아래 도구 막대 */
+.desk-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+/* 콘솔 (Traceback 은 빨갛게) */
+.console .c-cb { color: #ffd84a; font-weight: 800; }
+
+.console .c-sep { border-top: 1px dashed #3a3f55; margin: 4px 0; }
+
+.ed-block .editor-wrap { min-height: 0; }
+
+.ed-text { min-height: 0; }
+
+.tkpic { position: relative; flex: none; }
+
+.tkpic .tkw { position: absolute; box-shadow: 0 3px 10px rgba(10, 30, 70, .25); }
+
+.xr-box.top .xr-tag { transform: none; border-radius: 0 0 3px 0; }

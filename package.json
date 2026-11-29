@@ -1,0 +1,22 @@
+{
+  "name": "tkinter-simple",
+  "version": "1.0.0",
+  "description": "tkinter 기초 실습 — 13장 노트북의 tkinter 예제를 브라우저 안의 가짜 창으로 바로 실행해 보는 학습 웹앱",
+  "license": "UNLICENSED",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "dev": "vite",
+    "build": "vite build && node tools/check-dist.mjs",
+    "preview": "vite preview",
+    "test": "node test/run.mjs",
+    "check:syntax": "node tools/check-syntax.mjs",
+    "data": "python tools/build_data.py",
+    "golden": "python tools/golden.py"
+  },
+  "devDependencies": {
+    "vite": "^8.3.5",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

@@ -1,0 +1,4070 @@
+{
+ "python": "3.12.3",
+ "cases": [
+  {
+   "name": "c003",
+   "src": "import tkinter\nprint(\"tkinter 를 불러왔습니다. 버전:\", tkinter.TkVersion)\n",
+   "actions": [],
+   "stdout": "tkinter 를 불러왔습니다. 버전: 8.6",
+   "stderr": "",
+   "code": 0,
+   "snap": null,
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "01_창_띄우기.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nwindow.title(\"나의 첫 프로그램\")     # 제목 줄에 나올 글자\nwindow.geometry(\"400x200\")          # 너비 400, 높이 200\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "나의 첫 프로그램",
+     "w": 400,
+     "h": 200,
+     "widgets": []
+    },
+    "after": {
+     "title": "나의 첫 프로그램",
+     "w": 400,
+     "h": 200,
+     "widgets": []
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "02_위젯_놓기.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nlabel = Label(window, text=\"안녕하세요!\")\nlabel.pack()\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 120,
+     "h": 21,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 25,
+       "y": 0,
+       "w": 69,
+       "h": 21,
+       "text": "안녕하세요!",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 120,
+     "h": 21,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 25,
+       "y": 0,
+       "w": 69,
+       "h": 21,
+       "text": "안녕하세요!",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "03_옵션_바꾸기.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nb1 = Button(window, text=\"첫 번째 버튼\")\nb1.pack()\n\nb1[\"text\"] = \"글자를 바꿨다\"       # 옵션 바꾸기\nb1[\"bg\"] = \"yellow\"\n\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 120,
+     "h": 26,
+     "widgets": [
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 16,
+       "y": 0,
+       "w": 87,
+       "h": 26,
+       "text": "글자를 바꿨다",
+       "background": "yellow",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 120,
+     "h": 26,
+     "widgets": [
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 16,
+       "y": 0,
+       "w": 87,
+       "h": 26,
+       "text": "글자를 바꿨다",
+       "background": "yellow",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "04_배치_pack.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nb1 = Button(window, text=\"첫 번째 버튼\")\nb2 = Button(window, text=\"두 번째 버튼\")\n\n# 그냥 pack() 하면 위에서 아래로 쌓인다.\n# 아래 두 줄을 지우고 그 아래 두 줄의 주석을 풀어 견주어 보자.\nb1.pack()\nb2.pack()\n\n# b1.pack(side=LEFT, padx=10)\n# b2.pack(side=LEFT, padx=10)\n\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 120,
+     "h": 52,
+     "widgets": [
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 20,
+       "y": 0,
+       "w": 79,
+       "h": 26,
+       "text": "첫 번째 버튼",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 20,
+       "y": 26,
+       "w": 79,
+       "h": 26,
+       "text": "두 번째 버튼",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 120,
+     "h": 52,
+     "widgets": [
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 20,
+       "y": 0,
+       "w": 79,
+       "h": 26,
+       "text": "첫 번째 버튼",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 20,
+       "y": 26,
+       "w": 79,
+       "h": 26,
+       "text": "두 번째 버튼",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "05_배치_grid.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"이름\").grid(row=0, column=0)\nLabel(window, text=\"나이\").grid(row=1, column=0)\n\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\n\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 174,
+     "h": 42,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "이름",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "나이",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 174,
+     "h": 42,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "이름",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "나이",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "06_배치_place.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"박스 1\", bg=\"red\", fg=\"white\").place(x=0, y=0)\nLabel(window, text=\"박스 2\", bg=\"green\", fg=\"black\").place(x=20, y=20)\nLabel(window, text=\"박스 3\", bg=\"blue\", fg=\"white\").place(x=40, y=40)\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 200,
+     "h": 200,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "place",
+       "x": 0,
+       "y": 0,
+       "w": 41,
+       "h": 21,
+       "text": "박스 1",
+       "background": "red",
+       "foreground": "white"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "place",
+       "x": 20,
+       "y": 20,
+       "w": 41,
+       "h": 21,
+       "text": "박스 2",
+       "background": "green",
+       "foreground": "black"
+      },
+      {
+       "path": ".!label3",
+       "cls": "Label",
+       "manager": "place",
+       "x": 40,
+       "y": 40,
+       "w": 41,
+       "h": 21,
+       "text": "박스 3",
+       "background": "blue",
+       "foreground": "white"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 200,
+     "h": 200,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "place",
+       "x": 0,
+       "y": 0,
+       "w": 41,
+       "h": 21,
+       "text": "박스 1",
+       "background": "red",
+       "foreground": "white"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "place",
+       "x": 20,
+       "y": 20,
+       "w": 41,
+       "h": 21,
+       "text": "박스 2",
+       "background": "green",
+       "foreground": "black"
+      },
+      {
+       "path": ".!label3",
+       "cls": "Label",
+       "manager": "place",
+       "x": 40,
+       "y": 40,
+       "w": 41,
+       "h": 21,
+       "text": "박스 3",
+       "background": "blue",
+       "foreground": "white"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "07_섞으면_오류.py",
+   "src": "# 일부러 오류를 내는 예제입니다. 실행해 오류 메시지를 읽어 보세요.\nfrom tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"첫째\").pack()\nLabel(window, text=\"둘째\").grid(row=1, column=0)   # ← 여기서 TclError\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "Traceback (most recent call last):\n  File \"C:\\project\\main.py\", line 6, in <module>\n    Label(window, text=\"둘째\").grid(row=1, column=0)   # ← 여기서 TclError\n    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Python312\\Lib\\tkinter\\__init__.py\", line 2569, in grid_configure\n    self.tk.call(\n_tkinter.TclError: cannot use geometry manager grid inside . which already has slaves managed by pack",
+   "code": 1,
+   "snap": null,
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "08_버튼_이벤트.py",
+   "src": "from tkinter import *\n\ndef process():                      # 버튼을 누르면 실행될 함수\n    label[\"text\"] = \"버튼이 눌렸습니다!\"\n\nwindow = Tk()\nlabel = Label(window, text=\"아직 누르지 않았습니다.\")\nlabel.pack()\nbutton = Button(window, text=\"클릭\", command=process)\nbutton.pack()\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 137,
+     "h": 47,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 137,
+       "h": 21,
+       "text": "아직 누르지 않았습니다.",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 51,
+       "y": 21,
+       "w": 35,
+       "h": 26,
+       "text": "클릭",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 120,
+     "h": 47,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 5,
+       "y": 0,
+       "w": 109,
+       "h": 21,
+       "text": "버튼이 눌렸습니다!",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 42,
+       "y": 21,
+       "w": 35,
+       "h": 26,
+       "text": "클릭",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "09_입력칸_읽기.py",
+   "src": "from tkinter import *\n\ndef show():\n    name = entry.get()\n    print(\"입력한 값:\", name, \"/ 자료형:\", type(name))\n\nwindow = Tk()\nentry = Entry(window)\nentry.pack()\nButton(window, text=\"확인\", command=show).pack()\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "type",
+     "path": ".!entry",
+     "text": "17"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "입력한 값: 17 / 자료형: <class 'str'>",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 144,
+     "h": 45,
+     "widgets": [
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 54,
+       "y": 19,
+       "w": 35,
+       "h": 26,
+       "text": "확인",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 144,
+     "h": 45,
+     "widgets": [
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 144,
+       "h": 19,
+       "value": "17",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 54,
+       "y": 19,
+       "w": 35,
+       "h": 26,
+       "text": "확인",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "10_온도_1단계.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nl1 = Label(window, text=\"화씨\")\nl2 = Label(window, text=\"섭씨\")\nl1.pack()\nl2.pack()\ne1 = Entry(window)\ne2 = Entry(window)\ne1.pack()\ne2.pack()\nb1 = Button(window, text=\"화씨 → 섭씨\")\nb1.pack()\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 144,
+     "h": 106,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 57,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 57,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 42,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 61,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 33,
+       "y": 80,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 144,
+     "h": 106,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 57,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 57,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 42,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 61,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 33,
+       "y": 80,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "11_온도_2단계.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"화씨\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\").grid(row=1, column=0)\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\nb1 = Button(window, text=\"화씨 → 섭씨\")\nb1.grid(row=2, column=0, columnspan=2)\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 174,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 42,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 174,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 42,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "12_온도_3단계.py",
+   "src": "from tkinter import *\n\ndef process():\n    e2.insert(0, \"여기에 결과가 들어갑니다\")\n\nwindow = Tk()\nLabel(window, text=\"화씨\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\").grid(row=1, column=0)\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\nb1 = Button(window, text=\"화씨 → 섭씨\", command=process)\nb1.grid(row=2, column=0, columnspan=2)\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 174,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 42,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 174,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "여기에 결과가 들어갑니다여기에 결과가 들어갑니다",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 42,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "13_온도_4단계.py",
+   "src": "from tkinter import *\n\ndef process():\n    fahrenheit = float(e1.get())        # 문자열 → 실수\n    celsius = (fahrenheit - 32) * 5 / 9\n    e2.delete(0, END)                   # 이전 결과를 지우고\n    e2.insert(0, f\"{celsius:.2f}\")      # 새 결과를 넣는다\n\nwindow = Tk()\nLabel(window, text=\"화씨\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\").grid(row=1, column=0)\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\nb1 = Button(window, text=\"화씨 → 섭씨\", command=process)\nb1.grid(row=2, column=0, columnspan=2)\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "type",
+     "path": ".!entry",
+     "text": "212"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "type",
+     "path": ".!entry",
+     "text": "98.6"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 174,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 42,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 174,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 30,
+       "h": 21,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 30,
+       "h": 21,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 1,
+       "w": 144,
+       "h": 19,
+       "value": "98.6",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 30,
+       "y": 22,
+       "w": 144,
+       "h": 19,
+       "value": "37.00",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 42,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "14_온도_5단계.py",
+   "src": "from tkinter import *\n\ndef process():\n    fahrenheit = float(e1.get())\n    celsius = (fahrenheit - 32) * 5 / 9\n    e2.delete(0, END)\n    e2.insert(0, f\"{celsius:.2f}\")\n\nwindow = Tk()\nwindow.title(\"온도 변환기\")\nLabel(window, text=\"화씨\", font=\"helvetica 14 bold\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\", font=\"helvetica 14 bold\").grid(row=1, column=0)\ne1 = Entry(window, bg=\"lightyellow\")\ne2 = Entry(window, bg=\"lightyellow\")\ne1.grid(row=0, column=1, padx=5, pady=5)\ne2.grid(row=1, column=1, padx=5, pady=5)\nb1 = Button(window, text=\"화씨 → 섭씨\", bg=\"skyblue\", command=process)\nb1.grid(row=2, column=0, columnspan=2, pady=5)\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "type",
+     "path": ".!entry",
+     "text": "77"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "온도 변환기",
+     "w": 196,
+     "h": 94,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 42,
+       "h": 28,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 29,
+       "w": 42,
+       "h": 28,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 47,
+       "y": 5,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "lightyellow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 47,
+       "y": 34,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "lightyellow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 59,
+       "y": 63,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "skyblue",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "온도 변환기",
+     "w": 196,
+     "h": 94,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 42,
+       "h": 28,
+       "text": "화씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 29,
+       "w": 42,
+       "h": 28,
+       "text": "섭씨",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 47,
+       "y": 5,
+       "w": 144,
+       "h": 19,
+       "value": "77",
+       "background": "lightyellow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!entry2",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 47,
+       "y": 34,
+       "w": 144,
+       "h": 19,
+       "value": "25.00",
+       "background": "lightyellow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 59,
+       "y": 63,
+       "w": 78,
+       "h": 26,
+       "text": "화씨 → 섭씨",
+       "background": "skyblue",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "15_색_리스트.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\ncolors = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\", \"violet\"]\nfor i in range(len(colors)):\n    Label(window, text=colors[i], relief=RIDGE, width=15).grid(row=i, column=0)\n    Button(window, bg=colors[i], width=10).grid(row=i, column=1)\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 191,
+     "h": 156,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 2,
+       "w": 111,
+       "h": 21,
+       "text": "red",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 0,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "red",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 28,
+       "w": 111,
+       "h": 21,
+       "text": "orange",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 26,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "orange",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label3",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 54,
+       "w": 111,
+       "h": 21,
+       "text": "yellow",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button3",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 52,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "yellow",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label4",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 80,
+       "w": 111,
+       "h": 21,
+       "text": "green",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button4",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 78,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "green",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label5",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 106,
+       "w": 111,
+       "h": 21,
+       "text": "blue",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button5",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 104,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "blue",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label6",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 132,
+       "w": 111,
+       "h": 21,
+       "text": "violet",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button6",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 130,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "violet",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 191,
+     "h": 156,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 2,
+       "w": 111,
+       "h": 21,
+       "text": "red",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 0,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "red",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 28,
+       "w": 111,
+       "h": 21,
+       "text": "orange",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 26,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "orange",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label3",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 54,
+       "w": 111,
+       "h": 21,
+       "text": "yellow",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button3",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 52,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "yellow",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label4",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 80,
+       "w": 111,
+       "h": 21,
+       "text": "green",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button4",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 78,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "green",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label5",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 106,
+       "w": 111,
+       "h": 21,
+       "text": "blue",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button5",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 104,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "blue",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label6",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 132,
+       "w": 111,
+       "h": 21,
+       "text": "violet",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button6",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 111,
+       "y": 130,
+       "w": 80,
+       "h": 26,
+       "text": "",
+       "background": "violet",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "16_폰트.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"Times 폰트와 빨강색\", fg=\"red\",\n      font=\"Times 24 bold italic\").pack()\nLabel(window, text=\"Helvetica 폰트와 파랑색\", fg=\"blue\", bg=\"yellow\",\n      font=\"Helvetica 24 bold\").pack()\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 352,
+     "h": 85,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 32,
+       "y": 0,
+       "w": 287,
+       "h": 42,
+       "text": "Times 폰트와 빨강색",
+       "background": "SystemButtonFace",
+       "foreground": "red"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 0,
+       "y": 42,
+       "w": 352,
+       "h": 43,
+       "text": "Helvetica 폰트와 파랑색",
+       "background": "yellow",
+       "foreground": "blue"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 352,
+     "h": 85,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 32,
+       "y": 0,
+       "w": 287,
+       "h": 42,
+       "text": "Times 폰트와 빨강색",
+       "background": "SystemButtonFace",
+       "foreground": "red"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 0,
+       "y": 42,
+       "w": 352,
+       "h": 43,
+       "text": "Helvetica 폰트와 파랑색",
+       "background": "yellow",
+       "foreground": "blue"
+      }
+     ]
+    }
+   },
+   "tol": 6,
+   "random": false
+  },
+  {
+   "name": "17_라디오버튼.py",
+   "src": "from tkinter import *\n\ndef show():\n    label[\"text\"] = \"고른 번호: \" + str(choice.get())\n\nwindow = Tk()\nchoice = IntVar()          # 고른 값을 담을 변수\nLabel(window, text=\"가장 좋아하는 언어를 고르시오\").pack()\nRadiobutton(window, text=\"Python\", variable=choice, value=1).pack(anchor=W)\nRadiobutton(window, text=\"C\",      variable=choice, value=2).pack(anchor=W)\nRadiobutton(window, text=\"Java\",   variable=choice, value=3).pack(anchor=W)\nlabel = Label(window, text=\"아직 고르지 않았습니다.\")\nlabel.pack()\nButton(window, text=\"확인\", command=show).pack()\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "invoke",
+     "path": ".!radiobutton2"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 174,
+     "h": 143,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 174,
+       "h": 21,
+       "text": "가장 좋아하는 언어를 고르시오",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!radiobutton",
+       "cls": "Radiobutton",
+       "manager": "pack",
+       "x": 0,
+       "y": 21,
+       "w": 66,
+       "h": 25,
+       "text": "Python",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!radiobutton2",
+       "cls": "Radiobutton",
+       "manager": "pack",
+       "x": 0,
+       "y": 46,
+       "w": 36,
+       "h": 25,
+       "text": "C",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!radiobutton3",
+       "cls": "Radiobutton",
+       "manager": "pack",
+       "x": 0,
+       "y": 71,
+       "w": 50,
+       "h": 25,
+       "text": "Java",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 18,
+       "y": 96,
+       "w": 137,
+       "h": 21,
+       "text": "아직 고르지 않았습니다.",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 69,
+       "y": 117,
+       "w": 35,
+       "h": 26,
+       "text": "확인",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 174,
+     "h": 143,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 174,
+       "h": 21,
+       "text": "가장 좋아하는 언어를 고르시오",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!radiobutton",
+       "cls": "Radiobutton",
+       "manager": "pack",
+       "x": 0,
+       "y": 21,
+       "w": 66,
+       "h": 25,
+       "text": "Python",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!radiobutton2",
+       "cls": "Radiobutton",
+       "manager": "pack",
+       "x": 0,
+       "y": 46,
+       "w": 36,
+       "h": 25,
+       "text": "C",
+       "selected": true,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!radiobutton3",
+       "cls": "Radiobutton",
+       "manager": "pack",
+       "x": 0,
+       "y": 71,
+       "w": 50,
+       "h": 25,
+       "text": "Java",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 51,
+       "y": 96,
+       "w": 72,
+       "h": 21,
+       "text": "고른 번호: 2",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 69,
+       "y": 117,
+       "w": 35,
+       "h": 26,
+       "text": "확인",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "18_체크버튼.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"좋아하는 언어를 모두 고르시오:\").grid(row=0, sticky=W)\nv1 = IntVar()\nv2 = IntVar()\nCheckbutton(window, text=\"Python\", variable=v1).grid(row=1, sticky=W)\nCheckbutton(window, text=\"C\",      variable=v2).grid(row=2, sticky=W)\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "invoke",
+     "path": ".!checkbutton-1"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 177,
+     "h": 71,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 177,
+       "h": 21,
+       "text": "좋아하는 언어를 모두 고르시오:",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!checkbutton-1",
+       "cls": "Checkbutton",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 66,
+       "h": 25,
+       "text": "Python",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!checkbutton-2",
+       "cls": "Checkbutton",
+       "manager": "grid",
+       "x": 0,
+       "y": 46,
+       "w": 36,
+       "h": 25,
+       "text": "C",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 177,
+     "h": 71,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 177,
+       "h": 21,
+       "text": "좋아하는 언어를 모두 고르시오:",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!checkbutton-1",
+       "cls": "Checkbutton",
+       "manager": "grid",
+       "x": 0,
+       "y": 21,
+       "w": 66,
+       "h": 25,
+       "text": "Python",
+       "selected": true,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!checkbutton-2",
+       "cls": "Checkbutton",
+       "manager": "grid",
+       "x": 0,
+       "y": 46,
+       "w": 36,
+       "h": 25,
+       "text": "C",
+       "selected": false,
+       "background": "SystemButtonFace",
+       "foreground": "SystemWindowText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "19_리스트박스.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\nlb = Listbox(window, height=4)\nlb.pack()\nfor name in [\"Python\", \"C\", \"Java\", \"Swift\"]:\n    lb.insert(END, name)\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 144,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!listbox",
+       "cls": "Listbox",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 144,
+       "h": 68,
+       "items": [
+        "Python",
+        "C",
+        "Java",
+        "Swift"
+       ],
+       "sel": [],
+       "background": "SystemWindow",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 144,
+     "h": 68,
+     "widgets": [
+      {
+       "path": ".!listbox",
+       "cls": "Listbox",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 144,
+       "h": 68,
+       "items": [
+        "Python",
+        "C",
+        "Java",
+        "Swift"
+       ],
+       "sel": [],
+       "background": "SystemWindow",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "20_캔버스.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\ncanvas = Canvas(window, width=300, height=200)\ncanvas.pack()\ncanvas.create_rectangle(50, 25, 200, 100, fill=\"blue\")\ncanvas.create_line(0, 0, 300, 200, fill=\"red\")\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 304,
+     "h": 204,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 304,
+       "h": 204,
+       "items": [
+        [
+         "rectangle",
+         [
+          50.0,
+          25.0,
+          200.0,
+          100.0
+         ],
+         "blue"
+        ],
+        [
+         "line",
+         [
+          0.0,
+          0.0,
+          300.0,
+          200.0
+         ],
+         "red"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 304,
+     "h": 204,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 304,
+       "h": 204,
+       "items": [
+        [
+         "rectangle",
+         [
+          50.0,
+          25.0,
+          200.0,
+          100.0
+         ],
+         "blue"
+        ],
+        [
+         "line",
+         [
+          0.0,
+          0.0,
+          300.0,
+          200.0
+         ],
+         "red"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "21_캔버스_도형들.py",
+   "src": "from tkinter import *\n\nwindow = Tk()\ncanvas = Canvas(window, width=300, height=220)\ncanvas.pack()\ncanvas.create_oval(10, 10, 200, 150)                          # 타원\ncanvas.create_arc(10, 10, 200, 150, extent=90, style=ARC)     # 호\ncanvas.create_polygon(10, 160, 150, 210, 250, 170, fill=\"blue\")\ncanvas.create_text(150, 20, text=\"캔버스에 그린 도형들\")\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 304,
+     "h": 224,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 304,
+       "h": 224,
+       "items": [
+        [
+         "oval",
+         [
+          10.0,
+          10.0,
+          200.0,
+          150.0
+         ],
+         ""
+        ],
+        [
+         "arc",
+         [
+          10.0,
+          10.0,
+          200.0,
+          150.0
+         ],
+         ""
+        ],
+        [
+         "polygon",
+         [
+          10.0,
+          160.0,
+          150.0,
+          210.0,
+          250.0,
+          170.0
+         ],
+         "blue"
+        ],
+        [
+         "text",
+         [
+          150.0,
+          20.0
+         ],
+         "SystemButtonText"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 304,
+     "h": 224,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 304,
+       "h": 224,
+       "items": [
+        [
+         "oval",
+         [
+          10.0,
+          10.0,
+          200.0,
+          150.0
+         ],
+         ""
+        ],
+        [
+         "arc",
+         [
+          10.0,
+          10.0,
+          200.0,
+          150.0
+         ],
+         ""
+        ],
+        [
+         "polygon",
+         [
+          10.0,
+          160.0,
+          150.0,
+          210.0,
+          250.0,
+          170.0
+         ],
+         "blue"
+        ],
+        [
+         "text",
+         [
+          150.0,
+          20.0
+         ],
+         "SystemButtonText"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "22_캔버스_반복.py",
+   "src": "import random\nfrom tkinter import *\n\nwindow = Tk()\ncanvas = Canvas(window, width=500, height=400)\ncanvas.pack()\ncolors = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\", \"violet\"]\nfor i in range(10):\n    x = random.randint(0, 400)\n    y = random.randint(0, 300)\n    w = random.randint(20, 100)\n    h = random.randint(20, 100)\n    canvas.create_rectangle(x, y, x + w, y + h, fill=random.choice(colors))\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 504,
+     "h": 404,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 504,
+       "h": 404,
+       "items": [
+        [
+         "rectangle",
+         [
+          322.0,
+          48.0,
+          367.0,
+          96.0
+         ],
+         "red"
+        ],
+        [
+         "rectangle",
+         [
+          102.0,
+          212.0,
+          187.0,
+          309.0
+         ],
+         "red"
+        ],
+        [
+         "rectangle",
+         [
+          38.0,
+          73.0,
+          112.0,
+          115.0
+         ],
+         "orange"
+        ],
+        [
+         "rectangle",
+         [
+          36.0,
+          197.0,
+          65.0,
+          295.0
+         ],
+         "blue"
+        ],
+        [
+         "rectangle",
+         [
+          345.0,
+          58.0,
+          416.0,
+          150.0
+         ],
+         "yellow"
+        ],
+        [
+         "rectangle",
+         [
+          204.0,
+          175.0,
+          288.0,
+          263.0
+         ],
+         "green"
+        ],
+        [
+         "rectangle",
+         [
+          353.0,
+          50.0,
+          397.0,
+          91.0
+         ],
+         "yellow"
+        ],
+        [
+         "rectangle",
+         [
+          399.0,
+          263.0,
+          471.0,
+          312.0
+         ],
+         "red"
+        ],
+        [
+         "rectangle",
+         [
+          139.0,
+          95.0,
+          182.0,
+          168.0
+         ],
+         "orange"
+        ],
+        [
+         "rectangle",
+         [
+          379.0,
+          121.0,
+          462.0,
+          221.0
+         ],
+         "violet"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 504,
+     "h": 404,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 504,
+       "h": 404,
+       "items": [
+        [
+         "rectangle",
+         [
+          322.0,
+          48.0,
+          367.0,
+          96.0
+         ],
+         "red"
+        ],
+        [
+         "rectangle",
+         [
+          102.0,
+          212.0,
+          187.0,
+          309.0
+         ],
+         "red"
+        ],
+        [
+         "rectangle",
+         [
+          38.0,
+          73.0,
+          112.0,
+          115.0
+         ],
+         "orange"
+        ],
+        [
+         "rectangle",
+         [
+          36.0,
+          197.0,
+          65.0,
+          295.0
+         ],
+         "blue"
+        ],
+        [
+         "rectangle",
+         [
+          345.0,
+          58.0,
+          416.0,
+          150.0
+         ],
+         "yellow"
+        ],
+        [
+         "rectangle",
+         [
+          204.0,
+          175.0,
+          288.0,
+          263.0
+         ],
+         "green"
+        ],
+        [
+         "rectangle",
+         [
+          353.0,
+          50.0,
+          397.0,
+          91.0
+         ],
+         "yellow"
+        ],
+        [
+         "rectangle",
+         [
+          399.0,
+          263.0,
+          471.0,
+          312.0
+         ],
+         "red"
+        ],
+        [
+         "rectangle",
+         [
+          139.0,
+          95.0,
+          182.0,
+          168.0
+         ],
+         "orange"
+        ],
+        [
+         "rectangle",
+         [
+          379.0,
+          121.0,
+          462.0,
+          221.0
+         ],
+         "violet"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": true
+  },
+  {
+   "name": "23_마우스_bind.py",
+   "src": "from tkinter import *\n\ndef click(event):                       # 매개변수 event 를 반드시 받는다\n    print(event.x, event.y, \"에서 눌렸습니다\")\n\nwindow = Tk()\nframe = Frame(window, width=200, height=150, bg=\"lightgray\")\nframe.bind(\"<Button-1>\", click)\nframe.pack()\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "event",
+     "path": ".!frame",
+     "seq": "<Button-1>",
+     "opts": {
+      "x": 30,
+      "y": 40
+     }
+    }
+   ],
+   "stdout": "30 40 에서 눌렸습니다",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 200,
+     "h": 150,
+     "widgets": [
+      {
+       "path": ".!frame",
+       "cls": "Frame",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 200,
+       "h": 150,
+       "background": "lightgray"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 200,
+     "h": 150,
+     "widgets": [
+      {
+       "path": ".!frame",
+       "cls": "Frame",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 200,
+       "h": 150,
+       "background": "lightgray"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "24_bind_오류찾기.py",
+   "src": "# 일부러 event 를 빠뜨린 예제입니다.\n# 실행한 뒤 회색 상자를 눌러 보세요. 창은 잘 뜨는데 반응이 없습니다.\nfrom tkinter import *\n\ndef click():                 # ← event 를 빠뜨렸다\n    print(\"눌렸습니다\")\n\nwindow = Tk()\nframe = Frame(window, width=200, height=150, bg=\"gray\")\nframe.bind(\"<Button-1>\", click)\nframe.pack()\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "event",
+     "path": ".!frame",
+     "seq": "<Button-1>",
+     "opts": {
+      "x": 10,
+      "y": 10
+     }
+    }
+   ],
+   "stdout": "",
+   "stderr": "Exception in Tkinter callback\nTraceback (most recent call last):\n  File \"C:\\Python312\\Lib\\tkinter\\__init__.py\", line 1967, in __call__\n    return self.func(*args)\n           ^^^^^^^^^^^^^^^^\nTypeError: click() takes 0 positional arguments but 1 was given",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 200,
+     "h": 150,
+     "widgets": [
+      {
+       "path": ".!frame",
+       "cls": "Frame",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 200,
+       "h": 150,
+       "background": "gray"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 200,
+     "h": 150,
+     "widgets": [
+      {
+       "path": ".!frame",
+       "cls": "Frame",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 200,
+       "h": 150,
+       "background": "gray"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "25_그림판.py",
+   "src": "from tkinter import *\n\ndef draw_dot(event):\n    x1, y1 = event.x - 2, event.y - 2\n    x2, y2 = event.x + 2, event.y + 2\n    canvas.create_oval(x1, y1, x2, y2, fill=mycolor, outline=mycolor)\n\ndef change_color():\n    global mycolor\n    mycolor = \"red\"\n\nmycolor = \"black\"\nwindow = Tk()\nwindow.title(\"나의 그림판\")\ncanvas = Canvas(window, width=500, height=300, bg=\"white\")\ncanvas.pack()\ncanvas.bind(\"<B1-Motion>\", draw_dot)\nButton(window, text=\"빨강색으로\", command=change_color).pack()\nLabel(window, text=\"마우스를 끌면 점이 그려집니다.\").pack()\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "event",
+     "path": ".!canvas",
+     "seq": "<B1-Motion>",
+     "opts": {
+      "x": 50,
+      "y": 60
+     }
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "event",
+     "path": ".!canvas",
+     "seq": "<B1-Motion>",
+     "opts": {
+      "x": 80,
+      "y": 90
+     }
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "나의 그림판",
+     "w": 504,
+     "h": 351,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 504,
+       "h": 304,
+       "items": [],
+       "background": "white"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 216,
+       "y": 304,
+       "w": 71,
+       "h": 26,
+       "text": "빨강색으로",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 163,
+       "y": 330,
+       "w": 177,
+       "h": 21,
+       "text": "마우스를 끌면 점이 그려집니다.",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "나의 그림판",
+     "w": 504,
+     "h": 351,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 504,
+       "h": 304,
+       "items": [
+        [
+         "oval",
+         [
+          48.0,
+          58.0,
+          52.0,
+          62.0
+         ],
+         "black"
+        ],
+        [
+         "oval",
+         [
+          78.0,
+          88.0,
+          82.0,
+          92.0
+         ],
+         "red"
+        ]
+       ],
+       "background": "white"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 216,
+       "y": 304,
+       "w": 71,
+       "h": 26,
+       "text": "빨강색으로",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 163,
+       "y": 330,
+       "w": 177,
+       "h": 21,
+       "text": "마우스를 끌면 점이 그려집니다.",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "26_키보드_이동.py",
+   "src": "from tkinter import *\n\ndef move_right(event):\n    canvas.move(ball, 10, 0)      # 오른쪽으로 10픽셀\n\ndef move_left(event):\n    canvas.move(ball, -10, 0)\n\nwindow = Tk()\ncanvas = Canvas(window, width=400, height=300)\ncanvas.pack()\nball = canvas.create_oval(10, 100, 50, 140, fill=\"green\")\ncanvas.bind_all(\"<KeyPress-Right>\", move_right)\ncanvas.bind_all(\"<KeyPress-Left>\", move_left)\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "event",
+     "path": ".!canvas",
+     "seq": "<KeyPress-Right>",
+     "focus": true
+    },
+    {
+     "do": "event",
+     "path": ".!canvas",
+     "seq": "<KeyPress-Right>",
+     "focus": true
+    },
+    {
+     "do": "event",
+     "path": ".!canvas",
+     "seq": "<KeyPress-Left>",
+     "focus": true
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 404,
+     "h": 304,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 404,
+       "h": 304,
+       "items": [
+        [
+         "oval",
+         [
+          10.0,
+          100.0,
+          50.0,
+          140.0
+         ],
+         "green"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 404,
+     "h": 304,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 404,
+       "h": 304,
+       "items": [
+        [
+         "oval",
+         [
+          20.0,
+          100.0,
+          60.0,
+          140.0
+         ],
+         "green"
+        ]
+       ],
+       "background": "SystemButtonFace"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "27_클래스_계수기.py",
+   "src": "from tkinter import *\n\nclass CounterApp:\n    def __init__(self):\n        self.count = 0                       # 속성으로 상태를 갖는다\n        self.window = Tk()\n        self.window.title(\"계수기\")\n        self.label = Label(self.window, text=\"0\", font=\"helvetica 40\")\n        self.label.pack()\n        Button(self.window, text=\"+1\", command=self.plus).pack(side=LEFT)\n        Button(self.window, text=\"초기화\", command=self.reset).pack(side=LEFT)\n        self.window.mainloop()\n\n    def plus(self):\n        self.count += 1\n        self.label[\"text\"] = str(self.count)\n\n    def reset(self):\n        self.count = 0\n        self.label[\"text\"] = \"0\"\n\nCounterApp()\n",
+   "actions": [
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button2"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "계수기",
+     "w": 120,
+     "h": 92,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 42,
+       "y": 0,
+       "w": 35,
+       "h": 66,
+       "text": "0",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 0,
+       "y": 66,
+       "w": 26,
+       "h": 26,
+       "text": "+1",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 26,
+       "y": 66,
+       "w": 47,
+       "h": 26,
+       "text": "초기화",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "계수기",
+     "w": 120,
+     "h": 92,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 42,
+       "y": 0,
+       "w": 35,
+       "h": 66,
+       "text": "1",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 0,
+       "y": 66,
+       "w": 26,
+       "h": 26,
+       "text": "+1",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 26,
+       "y": 66,
+       "w": 47,
+       "h": 26,
+       "text": "초기화",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "28_숫자맞추기_GUI.py",
+   "src": "from tkinter import *\nimport random\n\ndef guessing():\n    guess = int(entry.get())\n    if guess > answer:\n        result[\"text\"] = \"더 작은 수입니다!\"\n    elif guess < answer:\n        result[\"text\"] = \"더 큰 수입니다!\"\n    else:\n        result[\"text\"] = \"정답입니다!\"\n    entry.delete(0, END)\n\ndef reset():\n    global answer\n    answer = random.randint(1, 100)\n    result[\"text\"] = \"새 문제를 냈습니다. 다시 맞혀 보세요!\"\n\nanswer = random.randint(1, 100)\nwindow = Tk()\nwindow.title(\"숫자를 맞춰 보세요!\")\nLabel(window, text=\"1부터 100 사이의 숫자를 입력하시오.\").pack()\nentry = Entry(window)\nentry.pack()\nButton(window, text=\"시도\", fg=\"green\", command=guessing).pack(side=LEFT)\nButton(window, text=\"새 문제\", fg=\"red\", command=reset).pack(side=LEFT)\nresult = Label(window, text=\"\")\nresult.pack(side=LEFT)\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "숫자를 맞춰 보세요!",
+     "w": 209,
+     "h": 66,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 209,
+       "h": 21,
+       "text": "1부터 100 사이의 숫자를 입력하시오.",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 32,
+       "y": 21,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 0,
+       "y": 40,
+       "w": 35,
+       "h": 26,
+       "text": "시도",
+       "background": "SystemButtonFace",
+       "foreground": "green"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 35,
+       "y": 40,
+       "w": 51,
+       "h": 26,
+       "text": "새 문제",
+       "background": "SystemButtonFace",
+       "foreground": "red"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 86,
+       "y": 42,
+       "w": 6,
+       "h": 21,
+       "text": "",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "숫자를 맞춰 보세요!",
+     "w": 209,
+     "h": 66,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 209,
+       "h": 21,
+       "text": "1부터 100 사이의 숫자를 입력하시오.",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 32,
+       "y": 21,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 0,
+       "y": 40,
+       "w": 35,
+       "h": 26,
+       "text": "시도",
+       "background": "SystemButtonFace",
+       "foreground": "green"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 35,
+       "y": 40,
+       "w": 51,
+       "h": 26,
+       "text": "새 문제",
+       "background": "SystemButtonFace",
+       "foreground": "red"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 86,
+       "y": 42,
+       "w": 6,
+       "h": 21,
+       "text": "",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": true
+  },
+  {
+   "name": "29_계산기.py",
+   "src": "from tkinter import *\n\ndef click(key):\n    if key == \"=\":\n        try:\n            result = eval(display.get())\n            display.delete(0, END)\n            display.insert(END, str(result))\n        except:\n            display.delete(0, END)\n            display.insert(END, \"오류!\")\n    elif key == \"C\":\n        display.delete(0, END)\n    else:\n        display.insert(END, key)\n\nwindow = Tk()\nwindow.title(\"간단한 계산기\")\ndisplay = Entry(window, width=33, bg=\"lightyellow\")\ndisplay.grid(row=0, column=0, columnspan=5)\nbuttons = [\"7\", \"8\", \"9\", \"/\", \"C\",\n           \"4\", \"5\", \"6\", \"*\", \" \",\n           \"1\", \"2\", \"3\", \"-\", \" \",\n           \"0\", \".\", \"=\", \"+\", \" \"]\nfor i in range(len(buttons)):\n    key = buttons[i]\n    Button(window, text=key, width=5,\n           command=lambda k=key: click(k)).grid(row=i // 5 + 1, column=i % 5)\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button19"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button2"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button18"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "간단한 계산기",
+     "w": 235,
+     "h": 123,
+     "widgets": [
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 235,
+       "h": 19,
+       "value": "",
+       "background": "lightyellow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "7",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "8",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button3",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "9",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button4",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "/",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button5",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "C",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button6",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "4",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button7",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "5",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button8",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "6",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button9",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "*",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button10",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": " ",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button11",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "1",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button12",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "2",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button13",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "3",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button14",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "-",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button15",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": " ",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button16",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": "0",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button17",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": ".",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button18",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": "=",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button19",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": "+",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button20",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": " ",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "간단한 계산기",
+     "w": 235,
+     "h": 123,
+     "widgets": [
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "grid",
+       "x": 0,
+       "y": 0,
+       "w": 235,
+       "h": 19,
+       "value": "15",
+       "background": "lightyellow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "7",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "8",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button3",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "9",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button4",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "/",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button5",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 19,
+       "w": 45,
+       "h": 26,
+       "text": "C",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button6",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "4",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button7",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "5",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button8",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "6",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button9",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": "*",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button10",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 45,
+       "w": 45,
+       "h": 26,
+       "text": " ",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button11",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "1",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button12",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "2",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button13",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "3",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button14",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": "-",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button15",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 71,
+       "w": 45,
+       "h": 26,
+       "text": " ",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button16",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 1,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": "0",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button17",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 48,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": ".",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button18",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 95,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": "=",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button19",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 142,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": "+",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button20",
+       "cls": "Button",
+       "manager": "grid",
+       "x": 189,
+       "y": 97,
+       "w": 45,
+       "h": 26,
+       "text": " ",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "확인 문제 16번 모범 답안",
+   "src": "from tkinter import *\n\ndef greet():\n    name = entry.get()\n    result[\"text\"] = name + \"님, 안녕하세요!\"\n\nwindow = Tk()\nwindow.title(\"인사 프로그램\")\n\nLabel(window, text=\"이름을 입력하세요:\").pack()\n\nentry = Entry(window)\nentry.pack()\n\nButton(window, text=\"인사\", command=greet).pack()\n\nresult = Label(window, text=\"\")\nresult.pack()\n\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "type",
+     "path": ".!entry",
+     "text": "홍길동"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "인사 프로그램",
+     "w": 144,
+     "h": 87,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 17,
+       "y": 0,
+       "w": 109,
+       "h": 21,
+       "text": "이름을 입력하세요:",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 21,
+       "w": 144,
+       "h": 19,
+       "value": "",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 54,
+       "y": 40,
+       "w": 35,
+       "h": 26,
+       "text": "인사",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 69,
+       "y": 66,
+       "w": 6,
+       "h": 21,
+       "text": "",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "인사 프로그램",
+     "w": 144,
+     "h": 87,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 17,
+       "y": 0,
+       "w": 109,
+       "h": 21,
+       "text": "이름을 입력하세요:",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!entry",
+       "cls": "Entry",
+       "manager": "pack",
+       "x": 0,
+       "y": 21,
+       "w": 144,
+       "h": 19,
+       "value": "홍길동",
+       "background": "SystemWindow",
+       "foreground": "SystemWindowText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 54,
+       "y": 40,
+       "w": 35,
+       "h": 26,
+       "text": "인사",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!label2",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 10,
+       "y": 66,
+       "w": 124,
+       "h": 21,
+       "text": "홍길동님, 안녕하세요!",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "확인 문제 17번 모범 답안",
+   "src": "from tkinter import *\n\nwindow = Tk()\ncanvas = Canvas(window, width=400, height=300, bg=\"yellow\")\ncanvas.pack()\n\ncanvas.create_oval(150, 100, 250, 200, fill=\"red\")\ncanvas.create_text(200, 230, text=\"내가 그린 그림\")\n\nwindow.mainloop()\n",
+   "actions": [],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "tk",
+     "w": 404,
+     "h": 304,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 404,
+       "h": 304,
+       "items": [
+        [
+         "oval",
+         [
+          150.0,
+          100.0,
+          250.0,
+          200.0
+         ],
+         "red"
+        ],
+        [
+         "text",
+         [
+          200.0,
+          230.0
+         ],
+         "SystemButtonText"
+        ]
+       ],
+       "background": "yellow"
+      }
+     ]
+    },
+    "after": {
+     "title": "tk",
+     "w": 404,
+     "h": 304,
+     "widgets": [
+      {
+       "path": ".!canvas",
+       "cls": "Canvas",
+       "manager": "pack",
+       "x": 0,
+       "y": 0,
+       "w": 404,
+       "h": 304,
+       "items": [
+        [
+         "oval",
+         [
+          150.0,
+          100.0,
+          250.0,
+          200.0
+         ],
+         "red"
+        ],
+        [
+         "text",
+         [
+          200.0,
+          230.0
+         ],
+         "SystemButtonText"
+        ]
+       ],
+       "background": "yellow"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  },
+  {
+   "name": "확인 문제 18번 모범 답안",
+   "src": "from tkinter import *\n\ndef plus():\n    global count\n    count += 1\n    label[\"text\"] = str(count)\n\ndef reset():\n    global count\n    count = 0\n    label[\"text\"] = \"0\"\n\ncount = 0\n\nwindow = Tk()\nwindow.title(\"계수기\")\n\nlabel = Label(window, text=\"0\", font=\"helvetica 40\")\nlabel.pack()\n\nButton(window, text=\"＋1\", command=plus).pack(side=LEFT)\nButton(window, text=\"초기화\", command=reset).pack(side=LEFT)\n\nwindow.mainloop()\n",
+   "actions": [
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button"
+    },
+    {
+     "do": "invoke",
+     "path": ".!button2"
+    }
+   ],
+   "stdout": "",
+   "stderr": "",
+   "code": 0,
+   "snap": {
+    "before": {
+     "title": "계수기",
+     "w": 120,
+     "h": 92,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 42,
+       "y": 0,
+       "w": 35,
+       "h": 66,
+       "text": "0",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 0,
+       "y": 66,
+       "w": 30,
+       "h": 26,
+       "text": "＋1",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 30,
+       "y": 66,
+       "w": 47,
+       "h": 26,
+       "text": "초기화",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    },
+    "after": {
+     "title": "계수기",
+     "w": 120,
+     "h": 92,
+     "widgets": [
+      {
+       "path": ".!label",
+       "cls": "Label",
+       "manager": "pack",
+       "x": 42,
+       "y": 0,
+       "w": 35,
+       "h": 66,
+       "text": "0",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 0,
+       "y": 66,
+       "w": 30,
+       "h": 26,
+       "text": "＋1",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      },
+      {
+       "path": ".!button2",
+       "cls": "Button",
+       "manager": "pack",
+       "x": 30,
+       "y": 66,
+       "w": 47,
+       "h": 26,
+       "text": "초기화",
+       "background": "SystemButtonFace",
+       "foreground": "SystemButtonText"
+      }
+     ]
+    }
+   },
+   "tol": 0,
+   "random": false
+  }
+ ]
+}

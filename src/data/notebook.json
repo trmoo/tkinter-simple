@@ -1,0 +1,791 @@
+{
+ "title": "13장. tkinter로 창이 있는 프로그램 만들기",
+ "source": "13장_tkinter_GUI.ipynb",
+ "sections": [
+  {
+   "id": "start",
+   "no": null,
+   "title": "시작",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c000",
+     "s": "### 오늘 할 수 있게 되는 것\n\n- GUI 프로그램의 짜임(창 → 위젯 → 배치 → 이벤트)을 설명할 수 있다.\n- Label·Button·Entry 위젯을 만들고 세 가지 배치 관리자로 놓을 수 있다.\n- 버튼을 눌렀을 때 내가 만든 함수가 실행되게 할 수 있다.\n- 캔버스에 도형을 그리고 마우스·키보드 이벤트를 처리할 수 있다.\n\n---\n\n> **이 앱 쓰는 법**\n> 1. 코드 칸 아래의 **▶ 실행** 을 누르면 실행됩니다. (`Ctrl + Enter` 도 됩니다)\n> 2. **실행하기 전에 결과를 먼저 예상해 보세요.** 예상과 다를 때 가장 많이 배웁니다.\n> 3. 코드는 마음껏 고쳐서 다시 실행해 보세요. 「↺ 되돌리기」 로 처음 코드가 돌아옵니다.\n> 4. 빨간 글씨(오류)가 나와도 괜찮습니다. **오류는 컴퓨터가 주는 힌트**입니다.\n>\n> ⏱ 예상 시간: 60분"
+    },
+    {
+     "t": "md",
+     "cid": "c001",
+     "s": "### 이 앱에서는 창이 바로 뜹니다\n\n코랩은 코드를 **구글 서버에서 실행하고 결과 글자만** 보내 주기 때문에 tkinter 창이 뜨지 않습니다.\n그래서 노트북에서는 예제를 `.py` 파일로 저장해 IDLE 에서 실행했습니다.\n\n이 앱에는 브라우저 안에서 도는 **가짜 tkinter** 가 들어 있습니다.\n코드를 실행하면 오른쪽에 창이 바로 뜨고, 단추를 누르거나 글자를 치면 연결해 둔 함수가 실제로 불립니다.\n\n| 하고 싶은 것 | 방법 |\n|---|---|\n| 코드 실행 | **▶ 실행** 단추 또는 `Ctrl + Enter` |\n| 코드를 처음대로 | **↺ 되돌리기** |\n| 진짜 창으로 보기 | **⬇ .py 받기** → IDLE 에서 열고 `F5` |\n| 창 닫기 | 가짜 창 오른쪽 위의 **✕** |\n\n> ⚠️ 가짜 창은 진짜 tkinter 와 같은 모습이 되도록 맞추었지만, 글꼴이나 몇 픽셀의 크기는 컴퓨터마다 다를 수 있습니다.\n> 마지막 확인은 IDLE 에서 해 보세요."
+    }
+   ]
+  },
+  {
+   "id": "s1",
+   "no": 1,
+   "title": "GUI 프로그램이란",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c002",
+     "s": "지금까지 만든 프로그램은 모두 **글자로만** 주고받았습니다.\n`print()` 로 내보내고 `input()` 으로 받았습니다. 이런 방식을 **CLI**(명령 줄 인터페이스)라고 합니다.\n\n반면 우리가 매일 쓰는 프로그램은 **창과 단추와 입력 칸**으로 되어 있습니다. 이것이 **GUI** 입니다.\n\n| | CLI (지금까지) | GUI (이 장에서) |\n|---|---|---|\n| 주고받는 방법 | `print()` 와 `input()` | 창·단추·입력 칸 |\n| 실행 순서 | 위에서 아래로 **한 번** | 사용자가 **누를 때마다** |\n| 장점 | 만들기 쉽고 자동화에 좋다 | 누구나 쓸 수 있다 |\n| 예 | 우리가 만든 BMI 계산기 | 계산기 앱, 그림판 |\n\n### tkinter 소개\n\n`tkinter` 는 파이썬으로 GUI를 만들 때 쓰는 **모듈**입니다. 파이썬에 처음부터 들어 있어 **따로 설치할 필요가 없습니다.**\n\n- 이름은 **Tk + interface** 에서 왔습니다. 유닉스에서 쓰이던 Tcl/Tk 라는 도구를 파이썬에서 쓸 수 있게 감싼 것입니다.\n- Tk 는 존 오스터하우트(John Ousterhout)가 Tcl 스크립팅 언어를 위한 GUI 확장으로 만들었습니다.\n- 간단한 도구여서 화려한 앱을 만들기에는 부족하지만, **GUI가 어떻게 동작하는지 배우기에는 가장 알맞습니다.**\n\n아래 칸을 실행하면 tkinter 가 **들어 있다는 것**을 확인할 수 있습니다."
+    },
+    {
+     "t": "code",
+     "cid": "c003",
+     "mode": "tk",
+     "file": null,
+     "s": "import tkinter\nprint(\"tkinter 를 불러왔습니다. 버전:\", tkinter.TkVersion)\n",
+     "window": false
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "no": 2,
+   "title": "창 하나 띄우기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c004",
+     "s": "모든 tkinter 프로그램은 아래 **세 줄**로 시작하고 끝납니다.\n\n1. `from tkinter import *` — tkinter 의 기능을 모두 가져옵니다.\n2. `window = Tk()` — **창(윈도우) 하나**를 만듭니다. 모든 위젯이 이 창 안에 들어갑니다.\n3. `window.mainloop()` — 창을 화면에 띄우고, 사용자가 무엇을 하는지 **계속 기다립니다.**\n\n> ⚠️ **`mainloop()` 를 빠뜨리면** 창이 번쩍 나타났다 곧바로 사라집니다. 프로그램이 끝나 버리기 때문입니다.\n> `mainloop()` 는 「창을 닫을 때까지 여기서 기다려라」는 뜻입니다.\n\n아래 칸을 실행해 보세요. 오른쪽에 창이 뜹니다."
+    },
+    {
+     "t": "code",
+     "cid": "c005",
+     "mode": "tk",
+     "file": "01_창_띄우기.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nwindow.title(\"나의 첫 프로그램\")     # 제목 줄에 나올 글자\nwindow.geometry(\"400x200\")          # 너비 400, 높이 200\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c006",
+     "s": "`geometry()` 에 넣는 것은 `\"너비x높이\"` 모양의 **문자열**입니다.\n가운데 글자는 곱셈 기호가 아니라 **영문 소문자 x** 입니다."
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "no": 3,
+   "title": "위젯 놓기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c007",
+     "s": "창 안에 들어가는 부품 하나하나를 **위젯(widget)** 이라고 합니다. 단추, 글자, 입력 칸이 모두 위젯입니다.\n\n```\n변수 = 위젯종류(부모, 옵션=값, 옵션=값)\n변수.pack()\n```\n\n첫 번째 인수 `window` 는 **이 위젯을 어느 창에 넣을지**를 알려 줍니다."
+    },
+    {
+     "t": "code",
+     "cid": "c008",
+     "mode": "tk",
+     "file": "02_위젯_놓기.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nlabel = Label(window, text=\"안녕하세요!\")\nlabel.pack()\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c009",
+     "s": "> ⚠️ **`pack()` 을 빠뜨리면 위젯이 보이지 않습니다.**\n> 위젯을 **만드는 것**과 화면에 **놓는 것**은 다른 일입니다.\n> 만들기만 하고 배치하지 않으면 창은 **텅 빈 채로** 뜹니다.\n> **오류도 나지 않아 찾기가 어렵습니다.** 「만들었는데 안 보인다」면 `pack()`·`grid()`·`place()` 중 하나를 빠뜨렸는지 확인합시다.\n\n### 자주 쓰는 위젯\n\n| 위젯 | 하는 일 | 주요 옵션 |\n|---|---|---|\n| `Label` | 글자나 그림을 보여 준다 | text, image, font, fg, bg |\n| `Button` | 누를 수 있는 단추 | text, command, bg, width |\n| `Entry` | 한 줄 입력 칸 | width, bg, show |\n| `Text` | 여러 줄 입력 칸 | height, width |\n| `Canvas` | 그림을 그리는 판 | width, height |\n| `Listbox` | 목록에서 고르기 | height |\n| `Radiobutton` | 여러 개 중 **하나만** 고르기 | variable, value |\n| `Checkbutton` | 여러 개를 **각각** 켜고 끄기 | variable |\n| `Scale` | 슬라이더로 값 정하기 | from_, to |\n| `Frame` | 다른 위젯을 담는 상자 | width, height |\n\n> 📌 **단순 위젯과 컨테이너 위젯**\n> **단순 위젯** — 그 자체로 하나의 부품입니다. `Label`, `Button`, `Entry`, `Canvas` 등.\n> **컨테이너 위젯** — 안에 다른 위젯을 담을 수 있습니다. `Frame`, `Toplevel`, `LabelFrame` 등.\n\n### 만든 뒤에 옵션 바꾸기\n\n위젯의 옵션은 **딕셔너리처럼 대괄호로** 꺼내고 바꿀 수 있습니다.\n10장에서 배운 딕셔너리와 쓰는 모양이 같습니다."
+    },
+    {
+     "t": "code",
+     "cid": "c010",
+     "mode": "tk",
+     "file": "03_옵션_바꾸기.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nb1 = Button(window, text=\"첫 번째 버튼\")\nb1.pack()\n\nb1[\"text\"] = \"글자를 바꿨다\"       # 옵션 바꾸기\nb1[\"bg\"] = \"yellow\"\n\nwindow.mainloop()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "no": 4,
+   "title": "배치 관리자 세 가지",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c011",
+     "s": "위젯을 창 안 **어디에 놓을지** 정해 주는 것을 **배치 관리자**라고 합니다.\n\n| 방식 | 어떻게 놓나 | 언제 쓰나 |\n|---|---|---|\n| `pack()` | 위에서 아래로, 또는 옆으로 차곡차곡 | 간단한 화면 |\n| `grid()` | 표(행·열)처럼 | 입력 양식·계산기처럼 칸이 있는 화면 |\n| `place()` | 좌표를 직접 지정 | 위치를 정확히 정해야 할 때 |\n\n### (1) pack — 차곡차곡 쌓기\n\n| 옵션 | 뜻 |\n|---|---|\n| `side=TOP` | 위쪽부터 (기본값) |\n| `side=LEFT` | 왼쪽부터 옆으로 |\n| `side=RIGHT / BOTTOM` | 오른쪽 / 아래쪽부터 |\n| `padx=10 / pady=10` | 좌우 / 위아래 여백 10픽셀 |\n| `fill=BOTH` | 남은 자리를 채우도록 늘린다 |"
+    },
+    {
+     "t": "code",
+     "cid": "c012",
+     "mode": "tk",
+     "file": "04_배치_pack.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nb1 = Button(window, text=\"첫 번째 버튼\")\nb2 = Button(window, text=\"두 번째 버튼\")\n\n# 그냥 pack() 하면 위에서 아래로 쌓인다.\n# 아래 두 줄을 지우고 그 아래 두 줄의 주석을 풀어 견주어 보자.\nb1.pack()\nb2.pack()\n\n# b1.pack(side=LEFT, padx=10)\n# b2.pack(side=LEFT, padx=10)\n\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c013",
+     "s": "### (2) grid — 표처럼 놓기\n\n`row` 는 행(가로 줄), `column` 은 열(세로 줄)이고 **둘 다 0부터** 셉니다. 리스트의 인덱스와 같습니다.\n\n| 옵션 | 뜻 |\n|---|---|\n| `row=0, column=1` | 0번 행 1번 열에 놓는다 |\n| `columnspan=5` | 가로로 5칸을 차지한다 |\n| `rowspan=2` | 세로로 2칸을 차지한다 |\n| `sticky=W` | 칸 안에서 왼쪽(West)에 붙인다. E·N·S 도 있다 |\n| `padx / pady` | 여백 |"
+    },
+    {
+     "t": "code",
+     "cid": "c014",
+     "mode": "tk",
+     "file": "05_배치_grid.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"이름\").grid(row=0, column=0)\nLabel(window, text=\"나이\").grid(row=1, column=0)\n\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\n\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c015",
+     "s": "### (3) place — 좌표로 놓기"
+    },
+    {
+     "t": "code",
+     "cid": "c016",
+     "mode": "tk",
+     "file": "06_배치_place.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"박스 1\", bg=\"red\", fg=\"white\").place(x=0, y=0)\nLabel(window, text=\"박스 2\", bg=\"green\", fg=\"black\").place(x=20, y=20)\nLabel(window, text=\"박스 3\", bg=\"blue\", fg=\"white\").place(x=40, y=40)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c017",
+     "s": "### ⚠️ 한 창에 `pack` 과 `grid` 를 섞어 쓰면 안 됩니다\n\n같은 부모 안에서 `pack()` 과 `grid()` 를 함께 쓰면 이런 오류가 납니다.\n\n```\n_tkinter.TclError: cannot use geometry manager grid inside .\nwhich already has slaves managed by pack\n```\n\n「이미 `pack` 이 관리하고 있는 곳에서는 `grid` 를 쓸 수 없다」는 뜻입니다.\n오류 이름이 `TclError` 인 것은 **tkinter 속에 있는 Tk 가 낸 오류**이기 때문입니다.\n\n> ⚠️ **「멈춘다」가 아니라 「오류가 난다」** 입니다. 실제로 확인한 사실입니다.\n\n한 창에서는 **한 가지 방식만** 씁시다. 굳이 섞어야 한다면 `Frame` 으로 영역을 나눈 뒤 프레임마다 다른 방식을 씁니다."
+    },
+    {
+     "t": "code",
+     "cid": "c018",
+     "mode": "tk",
+     "file": "07_섞으면_오류.py",
+     "s": "# 일부러 오류를 내는 예제입니다. 실행해 오류 메시지를 읽어 보세요.\nfrom tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"첫째\").pack()\nLabel(window, text=\"둘째\").grid(row=1, column=0)   # ← 여기서 TclError\nwindow.mainloop()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "no": 5,
+   "title": "버튼을 눌렀을 때 — 이벤트 처리",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c019",
+     "s": "GUI 프로그램은 위에서 아래로 한 번 흐르고 끝나지 않습니다.\n**사용자가 무엇을 할 때마다** 그에 맞는 코드가 실행됩니다. 이 「무엇을 하는 것」을 **이벤트**라고 합니다.\n\n버튼에 함수를 연결하려면 **`command` 옵션에 함수 이름**을 줍니다."
+    },
+    {
+     "t": "code",
+     "cid": "c020",
+     "mode": "tk",
+     "file": "08_버튼_이벤트.py",
+     "s": "from tkinter import *\n\ndef process():                      # 버튼을 누르면 실행될 함수\n    label[\"text\"] = \"버튼이 눌렸습니다!\"\n\nwindow = Tk()\nlabel = Label(window, text=\"아직 누르지 않았습니다.\")\nlabel.pack()\nbutton = Button(window, text=\"클릭\", command=process)\nbutton.pack()\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c021",
+     "s": "### ⚠️ `command=process()` 라고 쓰면 안 됩니다  ⭐ 가장 많이 하는 실수\n\n**괄호를 붙이면 안 됩니다.** `command=process()` 라고 쓰면\n프로그램이 **시작될 때 함수가 곧바로 한 번 실행**되고, 그 **결과값(대개 `None`)** 이 `command` 에 들어갑니다.\n그래서 버튼을 눌러도 아무 일이 없습니다.\n\n- `command=process` — **괄호 없이 이름만** 줍니다. 「이 함수를 **나중에** 불러라」는 뜻입니다.\n\n11장에서 배운 것과 같습니다. 아래 칸에서 **괄호의 차이**를 확인해 봅시다."
+    },
+    {
+     "t": "code",
+     "cid": "c022",
+     "mode": "py",
+     "file": null,
+     "s": "def process():\n    print(\"실행되었습니다!\")\n    return \"돌려준 값\"\n\n담기 = process        # 괄호 없음 → 함수 자체를 담는다\nprint(\"괄호 없이 담았을 때:\", 담기)\n\n담기2 = process()     # 괄호 있음 → 지금 실행하고 결과를 담는다\nprint(\"괄호를 붙였을 때:\", 담기2)\n"
+    },
+    {
+     "t": "md",
+     "cid": "c023",
+     "s": "**괄호가 없으면 `<function process at 0x...>`** — 「함수 그 자체」가 담깁니다.\n**괄호가 있으면 그 자리에서 실행**되고 **돌려준 값**이 담깁니다.\n\n`command` 에는 「함수 그 자체」를 주어야 나중에 불러 줄 수 있습니다."
+    },
+    {
+     "t": "md",
+     "cid": "c024",
+     "s": "### 입력 칸에서 값 꺼내기\n\n`Entry` 위젯의 값은 **`get()`** 으로 꺼냅니다. 여기서 **5장의 규칙**이 다시 나옵니다.\n\n> 📌 **`get()` 도 언제나 문자열을 돌려줍니다.**\n> `input()` 과 똑같습니다. 숫자를 입력해도 문자열로 나옵니다.\n> 계산에 쓰려면 `int()` 나 `float()` 로 바꿔 주어야 합니다."
+    },
+    {
+     "t": "code",
+     "cid": "c025",
+     "mode": "tk",
+     "file": "09_입력칸_읽기.py",
+     "s": "from tkinter import *\n\ndef show():\n    name = entry.get()\n    print(\"입력한 값:\", name, \"/ 자료형:\", type(name))\n\nwindow = Tk()\nentry = Entry(window)\nentry.pack()\nButton(window, text=\"확인\", command=show).pack()\nwindow.mainloop()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "no": 6,
+   "title": "온도 변환기 만들기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c026",
+     "s": "5장에서 콘솔로 만든 온도 변환기를 **창이 있는 프로그램**으로 다시 만들어 봅시다.\n한꺼번에 만들지 않고 **다섯 단계**로 늘려 갑니다.\n\n### 먼저 계산 부분만 확인해 봅시다\n\nGUI로 바꿔도 **계산하는 식은 똑같습니다.**"
+    },
+    {
+     "t": "code",
+     "cid": "c027",
+     "mode": "py",
+     "file": null,
+     "s": "def f_to_c(fahrenheit):\n    return (fahrenheit - 32) * 5 / 9\n\nfor f in [32, 77, 100, 212]:\n    print(f\"화씨 {f}도 → 섭씨 {f_to_c(f):.2f}도\")\n"
+    },
+    {
+     "t": "md",
+     "cid": "c028",
+     "s": "### 1단계 — 위젯만 놓아 보기"
+    },
+    {
+     "t": "code",
+     "cid": "c029",
+     "mode": "tk",
+     "file": "10_온도_1단계.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nl1 = Label(window, text=\"화씨\")\nl2 = Label(window, text=\"섭씨\")\nl1.pack()\nl2.pack()\ne1 = Entry(window)\ne2 = Entry(window)\ne1.pack()\ne2.pack()\nb1 = Button(window, text=\"화씨 → 섭씨\")\nb1.pack()\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c030",
+     "s": "실행해 보면 위젯이 모두 **한 줄로 쌓여** 어느 입력 칸이 화씨인지 알기 어렵습니다. `pack()` 의 한계입니다."
+    },
+    {
+     "t": "md",
+     "cid": "c031",
+     "s": "### 2단계 — grid 로 표처럼 정리하기"
+    },
+    {
+     "t": "code",
+     "cid": "c032",
+     "mode": "tk",
+     "file": "11_온도_2단계.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"화씨\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\").grid(row=1, column=0)\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\nb1 = Button(window, text=\"화씨 → 섭씨\")\nb1.grid(row=2, column=0, columnspan=2)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c033",
+     "s": "이제 이름과 입력 칸이 **나란히** 놓여 한눈에 알아볼 수 있습니다. 칸이 있는 화면에는 `grid` 가 알맞습니다."
+    },
+    {
+     "t": "md",
+     "cid": "c034",
+     "s": "### 3단계 — 버튼에 함수를 연결하기"
+    },
+    {
+     "t": "code",
+     "cid": "c035",
+     "mode": "tk",
+     "file": "12_온도_3단계.py",
+     "s": "from tkinter import *\n\ndef process():\n    e2.insert(0, \"여기에 결과가 들어갑니다\")\n\nwindow = Tk()\nLabel(window, text=\"화씨\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\").grid(row=1, column=0)\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\nb1 = Button(window, text=\"화씨 → 섭씨\", command=process)\nb1.grid(row=2, column=0, columnspan=2)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c036",
+     "s": "`insert(0, 글자)` 는 입력 칸의 **0번 자리**에 글자를 끼워 넣습니다."
+    },
+    {
+     "t": "md",
+     "cid": "c037",
+     "s": "### 4단계 — 실제로 계산하기"
+    },
+    {
+     "t": "code",
+     "cid": "c038",
+     "mode": "tk",
+     "file": "13_온도_4단계.py",
+     "s": "from tkinter import *\n\ndef process():\n    fahrenheit = float(e1.get())        # 문자열 → 실수\n    celsius = (fahrenheit - 32) * 5 / 9\n    e2.delete(0, END)                   # 이전 결과를 지우고\n    e2.insert(0, f\"{celsius:.2f}\")      # 새 결과를 넣는다\n\nwindow = Tk()\nLabel(window, text=\"화씨\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\").grid(row=1, column=0)\ne1 = Entry(window)\ne2 = Entry(window)\ne1.grid(row=0, column=1)\ne2.grid(row=1, column=1)\nb1 = Button(window, text=\"화씨 → 섭씨\", command=process)\nb1.grid(row=2, column=0, columnspan=2)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c039",
+     "s": "> 📌 **`delete(0, END)` 를 왜 넣었을까요?**\n> 이 줄이 없으면 버튼을 누를 때마다 결과가 앞에 **계속 덧붙습니다.**\n> `insert` 는 지우지 않고 끼워 넣기 때문입니다.\n> **「새로 계산하기 전에 먼저 지운다」** 는 GUI 프로그램에서 아주 자주 쓰는 요령입니다.\n>\n> 👉 3단계 코드를 실행해 버튼을 **여러 번** 눌러 보면 직접 확인할 수 있습니다."
+    },
+    {
+     "t": "md",
+     "cid": "c040",
+     "s": "### 5단계 — 색과 폰트로 꾸미기"
+    },
+    {
+     "t": "code",
+     "cid": "c041",
+     "mode": "tk",
+     "file": "14_온도_5단계.py",
+     "s": "from tkinter import *\n\ndef process():\n    fahrenheit = float(e1.get())\n    celsius = (fahrenheit - 32) * 5 / 9\n    e2.delete(0, END)\n    e2.insert(0, f\"{celsius:.2f}\")\n\nwindow = Tk()\nwindow.title(\"온도 변환기\")\nLabel(window, text=\"화씨\", font=\"helvetica 14 bold\").grid(row=0, column=0)\nLabel(window, text=\"섭씨\", font=\"helvetica 14 bold\").grid(row=1, column=0)\ne1 = Entry(window, bg=\"lightyellow\")\ne2 = Entry(window, bg=\"lightyellow\")\ne1.grid(row=0, column=1, padx=5, pady=5)\ne2.grid(row=1, column=1, padx=5, pady=5)\nb1 = Button(window, text=\"화씨 → 섭씨\", bg=\"skyblue\", command=process)\nb1.grid(row=2, column=0, columnspan=2, pady=5)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c042",
+     "s": "> 📌 **콘솔 버전과 무엇이 달라졌나요?**\n> **계산하는 부분은 똑같습니다.** `(fahrenheit - 32) * 5 / 9` 한 줄뿐입니다.\n> 달라진 것은 **값을 받고 보여 주는 방법**입니다. `input()`·`print()` 대신 `Entry.get()`·`Entry.insert()` 를 썼습니다.\n>\n> 이렇게 **계산하는 부분과 보여 주는 부분을 나누어** 생각하면, 어떤 프로그램이든 GUI로 바꿀 수 있습니다."
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "no": 7,
+   "title": "위젯 꾸미기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c043",
+     "s": "### (1) 색\n\n| 옵션 | 뜻 | 예 |\n|---|---|---|\n| `bg` | 배경색 (background) | `bg=\"green\"` |\n| `fg` | 글자색 (foreground) | `fg=\"white\"` |\n\n색은 `\"red\"`, `\"skyblue\"` 처럼 **이름**으로 주거나 `\"#FF8800\"` 처럼 **16진수**로 줄 수 있습니다.\n\n아래 예제는 **9장의 리스트**와 **8장의 반복문**을 함께 쓴 것입니다.\n색을 하나 더 넣고 싶으면 리스트에 **한 낱말만** 추가하면 됩니다."
+    },
+    {
+     "t": "code",
+     "cid": "c044",
+     "mode": "tk",
+     "file": "15_색_리스트.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\ncolors = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\", \"violet\"]\nfor i in range(len(colors)):\n    Label(window, text=colors[i], relief=RIDGE, width=15).grid(row=i, column=0)\n    Button(window, bg=colors[i], width=10).grid(row=i, column=1)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c045",
+     "s": "`relief=RIDGE` 는 테두리에 살짝 입체감을 줍니다."
+    },
+    {
+     "t": "md",
+     "cid": "c046",
+     "s": "### (2) 폰트\n\n폰트는 **문자열이나 튜플**로 줍니다. 순서는 **(이름, 크기, 스타일)** 입니다.\n\n```\nfont=\"helvetica 16 bold\"              # 문자열로\nfont=(\"helvetica\", 16, \"bold\")        # 튜플로\nfont=(\"Times\", 20, \"bold italic\")     # 스타일 두 개\n```"
+    },
+    {
+     "t": "code",
+     "cid": "c047",
+     "mode": "tk",
+     "file": "16_폰트.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"Times 폰트와 빨강색\", fg=\"red\",\n      font=\"Times 24 bold italic\").pack()\nLabel(window, text=\"Helvetica 폰트와 파랑색\", fg=\"blue\", bg=\"yellow\",\n      font=\"Helvetica 24 bold\").pack()\nwindow.mainloop()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s8",
+   "no": 8,
+   "title": "여러 개 중에서 고르기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c048",
+     "s": "고르는 위젯은 값을 담아 둘 **특별한 변수**가 필요합니다.\ntkinter 는 `IntVar`(정수)와 `StringVar`(문자열)를 줍니다.\n\n### (1) 라디오 버튼 — **하나만** 고르기\n\n- `variable=choice` — 세 개가 **같은 변수**를 가리키므로 하나를 고르면 나머지는 저절로 풀립니다.\n- `value=1` — 그 버튼을 골랐을 때 변수에 들어갈 값입니다.\n- `choice.get()` — 지금 담긴 값을 꺼냅니다. `IntVar` 이므로 **정수**가 나옵니다.\n- `anchor=W` — 왼쪽에 맞춰 정렬합니다."
+    },
+    {
+     "t": "code",
+     "cid": "c049",
+     "mode": "tk",
+     "file": "17_라디오버튼.py",
+     "s": "from tkinter import *\n\ndef show():\n    label[\"text\"] = \"고른 번호: \" + str(choice.get())\n\nwindow = Tk()\nchoice = IntVar()          # 고른 값을 담을 변수\nLabel(window, text=\"가장 좋아하는 언어를 고르시오\").pack()\nRadiobutton(window, text=\"Python\", variable=choice, value=1).pack(anchor=W)\nRadiobutton(window, text=\"C\",      variable=choice, value=2).pack(anchor=W)\nRadiobutton(window, text=\"Java\",   variable=choice, value=3).pack(anchor=W)\nlabel = Label(window, text=\"아직 고르지 않았습니다.\")\nlabel.pack()\nButton(window, text=\"확인\", command=show).pack()\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c050",
+     "s": "### (2) 체크 버튼 — 여러 개를 **각각** 켜고 끄기\n\n체크 버튼은 **각각 다른 변수**를 씁니다. 그래서 여러 개를 동시에 켤 수 있습니다. **라디오 버튼과 반대**입니다."
+    },
+    {
+     "t": "code",
+     "cid": "c051",
+     "mode": "tk",
+     "file": "18_체크버튼.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nLabel(window, text=\"좋아하는 언어를 모두 고르시오:\").grid(row=0, sticky=W)\nv1 = IntVar()\nv2 = IntVar()\nCheckbutton(window, text=\"Python\", variable=v1).grid(row=1, sticky=W)\nCheckbutton(window, text=\"C\",      variable=v2).grid(row=2, sticky=W)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c052",
+     "s": "### (3) 리스트박스\n\n`END` 는 「맨 끝에」라는 뜻입니다. 리스트의 `append()` 와 하는 일이 같습니다."
+    },
+    {
+     "t": "code",
+     "cid": "c053",
+     "mode": "tk",
+     "file": "19_리스트박스.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\nlb = Listbox(window, height=4)\nlb.pack()\nfor name in [\"Python\", \"C\", \"Java\", \"Swift\"]:\n    lb.insert(END, name)\nwindow.mainloop()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s9",
+   "no": 9,
+   "title": "캔버스에 그림 그리기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c054",
+     "s": "**캔버스(Canvas)** 는 그림을 그리는 판입니다.\n\n> ⚠️ **캔버스 좌표는 수학 시간과 다릅니다.**\n> **왼쪽 위 꼭짓점이 (0, 0)** 입니다.\n> `x` 는 오른쪽으로 갈수록 커집니다. 여기까지는 수학과 같습니다.\n> **`y` 는 아래로 갈수록 커집니다.** 수학의 좌표평면과 **위아래가 뒤집혀** 있습니다.\n> 도형이 엉뚱한 곳에 그려지면 대개 이 때문입니다.\n\n| 메서드 | 무엇을 그리나 | 좌표의 뜻 |\n|---|---|---|\n| `create_line(x1,y1,x2,y2)` | 직선 | 시작점과 끝점 |\n| `create_rectangle(x1,y1,x2,y2)` | 사각형 | **왼쪽 위와 오른쪽 아래** 꼭짓점 |\n| `create_oval(x1,y1,x2,y2)` | 원·타원 | 그 도형을 **감싸는 사각형** |\n| `create_arc(x1,y1,x2,y2)` | 호(부채꼴) | 감싸는 사각형 + extent 로 각도 |\n| `create_polygon(x1,y1,x2,y2,...)` | 다각형 | 꼭짓점을 차례로 |\n| `create_text(x,y,text=...)` | 글자 | 글자의 **중심** |\n| `create_image(x,y,image=...)` | 그림 파일 | 놓을 위치 |\n\n`create_oval` 이 **「감싸는 사각형」** 을 받는다는 점을 눈여겨봅시다. 중심과 반지름이 아닙니다."
+    },
+    {
+     "t": "code",
+     "cid": "c055",
+     "mode": "tk",
+     "file": "20_캔버스.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\ncanvas = Canvas(window, width=300, height=200)\ncanvas.pack()\ncanvas.create_rectangle(50, 25, 200, 100, fill=\"blue\")\ncanvas.create_line(0, 0, 300, 200, fill=\"red\")\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "code",
+     "cid": "c056",
+     "mode": "tk",
+     "file": "21_캔버스_도형들.py",
+     "s": "from tkinter import *\n\nwindow = Tk()\ncanvas = Canvas(window, width=300, height=220)\ncanvas.pack()\ncanvas.create_oval(10, 10, 200, 150)                          # 타원\ncanvas.create_arc(10, 10, 200, 150, extent=90, style=ARC)     # 호\ncanvas.create_polygon(10, 160, 150, 210, 250, 170, fill=\"blue\")\ncanvas.create_text(150, 20, text=\"캔버스에 그린 도형들\")\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c057",
+     "s": "### 🤔 좌표를 계산해 봅시다\n\n「왼쪽 위가 (50, 30) 이고 너비 120, 높이 80 인 사각형」을 그리려면\n`create_rectangle` 에 어떤 네 숫자를 넣어야 할까요?\n\n> ⚠️ `create_rectangle` 은 **너비·높이가 아니라 두 꼭짓점**을 받습니다.\n> 왼쪽 위가 `(x, y)`, 오른쪽 아래가 **`(x + w, y + h)`** 가 됩니다.\n> `create_rectangle(x, y, w, h)` 라고 쓰면 크기가 뒤죽박죽인 도형이 나옵니다. **흔한 실수**입니다."
+    },
+    {
+     "t": "code",
+     "cid": "c058",
+     "mode": "py",
+     "file": null,
+     "s": "x, y = 50, 30\nw, h = 120, 80\nprint(\"바르게 쓰면:\", (x, y, x + w, y + h))\nprint(\"잘못 쓰면  :\", (x, y, w, h), \"← 오른쪽 아래가 왼쪽 위보다 앞에 온다\")\n"
+    },
+    {
+     "t": "md",
+     "cid": "c059",
+     "s": "### 반복문으로 여러 개 그리기\n\n8장의 `random` 과 반복문을 함께 쓰면 도형을 여러 개 그릴 수 있습니다."
+    },
+    {
+     "t": "code",
+     "cid": "c060",
+     "mode": "tk",
+     "file": "22_캔버스_반복.py",
+     "s": "import random\nfrom tkinter import *\n\nwindow = Tk()\ncanvas = Canvas(window, width=500, height=400)\ncanvas.pack()\ncolors = [\"red\", \"orange\", \"yellow\", \"green\", \"blue\", \"violet\"]\nfor i in range(10):\n    x = random.randint(0, 400)\n    y = random.randint(0, 300)\n    w = random.randint(20, 100)\n    h = random.randint(20, 100)\n    canvas.create_rectangle(x, y, x + w, y + h, fill=random.choice(colors))\nwindow.mainloop()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s10",
+   "no": 10,
+   "title": "마우스와 키보드 — bind",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c061",
+     "s": "버튼은 `command` 로 충분하지만, **마우스를 어디서 눌렀는지**나 **어떤 키를 눌렀는지** 알아야 할 때는 `bind()` 를 씁니다.\n\n```\n위젯.bind(\"<이벤트 이름>\", 함수)\n```\n\n| 이벤트 이름 | 언제 일어나나 |\n|---|---|\n| `<Button-1>` | 마우스 왼쪽 단추를 누를 때 |\n| `<Button-3>` | 마우스 오른쪽 단추를 누를 때 |\n| `<Double-Button-1>` | 왼쪽 단추를 두 번 빨리 누를 때 |\n| `<B1-Motion>` | 왼쪽 단추를 **누른 채로 움직일 때** |\n| `<Motion>` | 마우스를 움직일 때 |\n| `<Enter>` / `<Leave>` | 마우스가 위젯에 들어올 때 / 나갈 때 |\n| `<Key>` | 아무 키나 누를 때 |\n| `<KeyPress-Right>` | 오른쪽 화살표 키를 누를 때 |\n| `<Return>` | 엔터 키를 누를 때 |\n\n**`event` 에서 꺼낼 수 있는 것**\n\n| | 뜻 |\n|---|---|\n| `event.x`, `event.y` | 위젯 안에서의 마우스 위치 |\n| `event.char` | 누른 글자 (키 이벤트일 때) |\n| `event.keysym` | 누른 키의 이름 (Right, Return 등) |\n| `event.widget` | 이벤트가 일어난 위젯 |"
+    },
+    {
+     "t": "code",
+     "cid": "c062",
+     "mode": "tk",
+     "file": "23_마우스_bind.py",
+     "s": "from tkinter import *\n\ndef click(event):                       # 매개변수 event 를 반드시 받는다\n    print(event.x, event.y, \"에서 눌렸습니다\")\n\nwindow = Tk()\nframe = Frame(window, width=200, height=150, bg=\"lightgray\")\nframe.bind(\"<Button-1>\", click)\nframe.pack()\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c063",
+     "s": "### ⚠️ bind 로 연결하는 함수는 매개변수가 **하나 더** 필요합니다\n\n`command` 에 쓰는 함수는 매개변수가 없어도 되지만, **`bind` 로 연결하는 함수는 `event` 를 받아야 합니다.**\ntkinter 가 「무슨 일이 일어났는지」를 담은 값을 **자동으로 넘겨 주기** 때문입니다.\n**12장의 `self` 와 같은 상황**입니다.\n\n빠뜨리면 `TypeError: click() takes 0 positional arguments but 1 was given` 이 납니다.\n\n> ⚠️ **이 오류는 찾기가 어렵습니다.**\n> 창을 띄울 때가 아니라 **실제로 클릭했을 때** 납니다.\n> 게다가 tkinter 가 오류를 받아 내기 때문에 **프로그램이 멈추지 않고 계속 돌아갑니다.**\n> 창은 잘 뜨는데 눌러도 반응이 없고, 아래 터미널에만 빨간 글씨가 쌓이는 셈입니다."
+    },
+    {
+     "t": "code",
+     "cid": "c064",
+     "mode": "tk",
+     "file": "24_bind_오류찾기.py",
+     "s": "# 일부러 event 를 빠뜨린 예제입니다.\n# 실행한 뒤 회색 상자를 눌러 보세요. 창은 잘 뜨는데 반응이 없습니다.\nfrom tkinter import *\n\ndef click():                 # ← event 를 빠뜨렸다\n    print(\"눌렸습니다\")\n\nwindow = Tk()\nframe = Frame(window, width=200, height=150, bg=\"gray\")\nframe.bind(\"<Button-1>\", click)\nframe.pack()\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c065",
+     "s": "### 그림판 만들기\n\n`<B1-Motion>` 을 쓰면 마우스를 **끌고 다니는 동안 계속** 함수가 불립니다. 그때마다 작은 점을 찍으면 그림판이 됩니다.\n\n> 📌 **`global` 이 왜 필요할까요?**\n> 11장에서 배운 대로, 함수 안에서 만든 변수는 **그 함수 안에서만** 삽니다.\n> `change_color()` 안에서 그냥 `mycolor = \"red\"` 라고 쓰면 **함수 안에만 있는 새 변수**가 만들어지고 바깥의 `mycolor` 는 그대로입니다.\n> `global mycolor` 는 「바깥에 있는 그 변수를 쓰겠다」는 선언입니다."
+    },
+    {
+     "t": "code",
+     "cid": "c066",
+     "mode": "tk",
+     "file": "25_그림판.py",
+     "s": "from tkinter import *\n\ndef draw_dot(event):\n    x1, y1 = event.x - 2, event.y - 2\n    x2, y2 = event.x + 2, event.y + 2\n    canvas.create_oval(x1, y1, x2, y2, fill=mycolor, outline=mycolor)\n\ndef change_color():\n    global mycolor\n    mycolor = \"red\"\n\nmycolor = \"black\"\nwindow = Tk()\nwindow.title(\"나의 그림판\")\ncanvas = Canvas(window, width=500, height=300, bg=\"white\")\ncanvas.pack()\ncanvas.bind(\"<B1-Motion>\", draw_dot)\nButton(window, text=\"빨강색으로\", command=change_color).pack()\nLabel(window, text=\"마우스를 끌면 점이 그려집니다.\").pack()\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c067",
+     "s": "### 키보드로 도형 움직이기\n\n`create_oval()` 은 그린 도형의 **번호(id)** 를 돌려줍니다. 그 번호를 `move()` 에 주면 **그 도형만** 움직입니다.\n`bind_all` 은 **창 전체에서** 키를 받겠다는 뜻입니다."
+    },
+    {
+     "t": "code",
+     "cid": "c068",
+     "mode": "tk",
+     "file": "26_키보드_이동.py",
+     "s": "from tkinter import *\n\ndef move_right(event):\n    canvas.move(ball, 10, 0)      # 오른쪽으로 10픽셀\n\ndef move_left(event):\n    canvas.move(ball, -10, 0)\n\nwindow = Tk()\ncanvas = Canvas(window, width=400, height=300)\ncanvas.pack()\nball = canvas.create_oval(10, 100, 50, 140, fill=\"green\")\ncanvas.bind_all(\"<KeyPress-Right>\", move_right)\ncanvas.bind_all(\"<KeyPress-Left>\", move_left)\nwindow.mainloop()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s11",
+   "no": 11,
+   "title": "클래스로 GUI 정리하기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c069",
+     "s": "위젯이 많아지면 `global` 이 늘어나 코드가 어지러워집니다. **12장에서 배운 클래스**로 묶으면 훨씬 깔끔해집니다.\n\n> 📌 **클래스로 쓰면 좋은 점**\n> `global` 이 **하나도 없습니다.** 상태는 모두 `self.count` 처럼 **객체의 속성**으로 들고 있습니다.\n> 위젯도 `self.label` 로 두었으므로 **어느 메서드에서나** 쓸 수 있습니다.\n> `command=self.plus` 처럼 **메서드도 괄호 없이** 이름만 줍니다."
+    },
+    {
+     "t": "code",
+     "cid": "c070",
+     "mode": "tk",
+     "file": "27_클래스_계수기.py",
+     "s": "from tkinter import *\n\nclass CounterApp:\n    def __init__(self):\n        self.count = 0                       # 속성으로 상태를 갖는다\n        self.window = Tk()\n        self.window.title(\"계수기\")\n        self.label = Label(self.window, text=\"0\", font=\"helvetica 40\")\n        self.label.pack()\n        Button(self.window, text=\"+1\", command=self.plus).pack(side=LEFT)\n        Button(self.window, text=\"초기화\", command=self.reset).pack(side=LEFT)\n        self.window.mainloop()\n\n    def plus(self):\n        self.count += 1\n        self.label[\"text\"] = str(self.count)\n\n    def reset(self):\n        self.count = 0\n        self.label[\"text\"] = \"0\"\n\nCounterApp()\n",
+     "window": true
+    }
+   ]
+  },
+  {
+   "id": "s12",
+   "no": 12,
+   "title": "실습해 보기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c071",
+     "s": "### (1) 숫자 맞추기 게임 — GUI 버전\n\n8장에서 콘솔로 만든 게임을 창이 있는 프로그램으로 바꿔 봅시다.\n\n> 📌 콘솔 버전은 `while True` 로 반복했지만 **GUI 버전에는 반복문이 없습니다.**\n> **`mainloop()` 가 반복을 대신하기** 때문입니다. 버튼을 누를 때마다 `guessing()` 이 한 번씩 불립니다."
+    },
+    {
+     "t": "code",
+     "cid": "c072",
+     "mode": "tk",
+     "file": "28_숫자맞추기_GUI.py",
+     "s": "from tkinter import *\nimport random\n\ndef guessing():\n    guess = int(entry.get())\n    if guess > answer:\n        result[\"text\"] = \"더 작은 수입니다!\"\n    elif guess < answer:\n        result[\"text\"] = \"더 큰 수입니다!\"\n    else:\n        result[\"text\"] = \"정답입니다!\"\n    entry.delete(0, END)\n\ndef reset():\n    global answer\n    answer = random.randint(1, 100)\n    result[\"text\"] = \"새 문제를 냈습니다. 다시 맞혀 보세요!\"\n\nanswer = random.randint(1, 100)\nwindow = Tk()\nwindow.title(\"숫자를 맞춰 보세요!\")\nLabel(window, text=\"1부터 100 사이의 숫자를 입력하시오.\").pack()\nentry = Entry(window)\nentry.pack()\nButton(window, text=\"시도\", fg=\"green\", command=guessing).pack(side=LEFT)\nButton(window, text=\"새 문제\", fg=\"red\", command=reset).pack(side=LEFT)\nresult = Label(window, text=\"\")\nresult.pack(side=LEFT)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c073",
+     "s": "### (2) 계산기\n\n**9장의 리스트**와 **8장의 반복문**으로 버튼 20개를 한꺼번에 만듭니다.\n계산에는 **12장의 예외 처리**를 씁니다."
+    },
+    {
+     "t": "code",
+     "cid": "c074",
+     "mode": "tk",
+     "file": "29_계산기.py",
+     "s": "from tkinter import *\n\ndef click(key):\n    if key == \"=\":\n        try:\n            result = eval(display.get())\n            display.delete(0, END)\n            display.insert(END, str(result))\n        except:\n            display.delete(0, END)\n            display.insert(END, \"오류!\")\n    elif key == \"C\":\n        display.delete(0, END)\n    else:\n        display.insert(END, key)\n\nwindow = Tk()\nwindow.title(\"간단한 계산기\")\ndisplay = Entry(window, width=33, bg=\"lightyellow\")\ndisplay.grid(row=0, column=0, columnspan=5)\nbuttons = [\"7\", \"8\", \"9\", \"/\", \"C\",\n           \"4\", \"5\", \"6\", \"*\", \" \",\n           \"1\", \"2\", \"3\", \"-\", \" \",\n           \"0\", \".\", \"=\", \"+\", \" \"]\nfor i in range(len(buttons)):\n    key = buttons[i]\n    Button(window, text=key, width=5,\n           command=lambda k=key: click(k)).grid(row=i // 5 + 1, column=i % 5)\nwindow.mainloop()\n",
+     "window": true
+    },
+    {
+     "t": "md",
+     "cid": "c075",
+     "s": "> 📌 **`lambda k=key: click(k)` 는 무엇인가요?**\n> `command` 에는 **괄호 없는 함수 이름만** 줄 수 있어서, 「`click(\"7\")` 을 실행해라」처럼 **값을 함께 넘길 수 없습니다.**\n> `lambda` 는 **이름 없는 짧은 함수**를 그 자리에서 만드는 문법입니다.\n> 「눌리면 `click(k)` 를 실행하는 함수」를 만들어 주는 셈입니다.\n>\n> **`k=key` 로 값을 붙여 두는 것이 중요합니다.** 이것을 빠뜨리면 버튼 20개가 모두 **마지막 글자**로 동작합니다.\n> 지금은 「버튼마다 다른 값을 넘기려면 이렇게 쓴다」 정도로 알아 두면 충분합니다.\n\n> ⚠️ **`eval()` 은 편하지만 위험합니다.**\n> `eval()` 은 문자열을 **파이썬 코드로 그대로 실행**합니다. 그래서 계산기를 몇 줄로 만들 수 있습니다.\n> 하지만 **사용자가 아무 코드나 적어 넣을 수 있다**는 뜻이기도 합니다. 실제 프로그램에서는 쓰지 않는 것이 원칙입니다.\n> 여기서는 「짧게 만들어 원리를 보는」 **학습용으로만** 씁니다.\n\n`eval()` 이 정말 코드를 실행하는지 확인해 봅시다."
+    },
+    {
+     "t": "code",
+     "cid": "c076",
+     "mode": "py",
+     "file": null,
+     "s": "print(eval(\"3 + 4 * 2\"))\nprint(eval(\"len('파이썬')\"))       # ← 계산이 아닌 것도 실행된다\n"
+    }
+   ]
+  },
+  {
+   "id": "files",
+   "no": null,
+   "title": "예제 파일 내려받기",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c077",
+     "s": "지금까지 실행해 본 예제를 `.py` 파일로 **한꺼번에** 받을 수 있습니다. 고친 칸은 고친 코드로 담깁니다.\n\n압축을 풀고 **IDLE** 로 열어 **F5** 를 누르면 진짜 창이 뜹니다.\n파일 하나만 받고 싶다면 코드 칸 아래의 **⬇ .py 받기** 를 누르세요."
+    },
+    {
+     "t": "zip",
+     "cid": "c077"
+    }
+   ]
+  },
+  {
+   "id": "quiz",
+   "no": null,
+   "title": "확인 문제",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c082",
+     "s": "교재 13장의 확인 문제입니다. **먼저 스스로 답을 생각한 뒤** 칸에 적고 **[확인]** 을 눌러 보세요."
+    },
+    {
+     "t": "md",
+     "cid": "c083",
+     "s": "> 막히면 **[힌트]** 를 눌러 보세요. 힌트가 가리키는 절로 바로 갈 수 있습니다.\n> 16~18번은 코드를 쓰는 문제입니다. 실행해 창을 확인한 뒤 **[확인]** 을 누르면 앱이 대신 눌러 보고 채점합니다."
+    },
+    {
+     "t": "quiz",
+     "cid": "c084",
+     "no": 1,
+     "q": "GUI 와 tkinter 에 대한 설명으로 **옳지 않은** 것은?",
+     "body": "*(「시작」 쪽에 실마리가 있습니다.)*",
+     "choices": [
+      "tkinter 는 파이썬에 기본으로 들어 있어 따로 설치하지 않아도 된다.",
+      "GUI 프로그램은 사용자가 무엇을 할 때마다 그에 맞는 코드가 실행된다.",
+      "tkinter 로 만든 창은 구글 코랩에서도 잘 열린다.",
+      "tkinter 는 Tcl/Tk 라는 도구를 파이썬에서 쓸 수 있게 감싼 것이다."
+     ]
+    },
+    {
+     "t": "quiz",
+     "cid": "c085",
+     "no": 2,
+     "q": "다음은 tkinter 프로그램의 기본 뼈대입니다. ㉠, ㉡에 알맞은 것을 쓰시오.",
+     "body": "```\nfrom tkinter import *\nwindow = ㉠\nlabel = Label(window, text=\"안녕하세요!\")\nlabel.pack()\nwindow.㉡\n```"
+    },
+    {
+     "t": "quiz",
+     "cid": "c086",
+     "no": 3,
+     "q": "다음 코드를 실행하면 창은 뜨지만 아무것도 보이지 않습니다. 이유를 쓰고 고치시오.",
+     "body": "```\nfrom tkinter import *\nwindow = Tk()\nlabel = Label(window, text=\"안녕하세요!\")\nwindow.mainloop()\n```"
+    },
+    {
+     "t": "quiz",
+     "cid": "c087",
+     "no": 4,
+     "q": "배치 관리자에 대한 설명으로 **옳은** 것은?",
+     "body": "",
+     "choices": [
+      "`pack()` 은 행과 열을 지정해 표처럼 배치한다.",
+      "`grid()` 는 row 와 column 을 1부터 세기 시작한다.",
+      "`place()` 는 좌표를 직접 지정해 배치한다.",
+      "한 창 안에서 `pack()` 과 `grid()` 를 섞어 쓰면 편리하다."
+     ]
+    },
+    {
+     "t": "quiz",
+     "cid": "c088",
+     "no": 5,
+     "q": "아래처럼 배치되도록 빈칸에 알맞은 것을 쓰시오.",
+     "body": "```\n  이름  [입력 칸]\n  나이  [입력 칸]\n```\n\n```\nLabel(window, text=\"이름\").grid(row=0, column=0)\nLabel(window, text=\"나이\").grid(________)\n```"
+    },
+    {
+     "t": "quiz",
+     "cid": "c089",
+     "no": 6,
+     "q": "다음 코드는 버튼을 눌러도 아무 일이 일어나지 않고,",
+     "body": "대신 **프로그램을 실행하는 순간** 「눌렸습니다」가 한 번 출력됩니다. 이유를 쓰고 고치시오.\n\n```\nbutton = Button(window, text=\"클릭\", command=process())\n```\n\n*(5번 절에서 이미 확인했습니다.)*"
+    },
+    {
+     "t": "quiz",
+     "cid": "c090",
+     "no": 7,
+     "q": "입력 칸에 `17` 을 넣고 [확인]을 눌렀을 때의 출력 결과를 쓰시오.",
+     "body": "```\ndef show():\n    value = entry.get()\n    print(value, type(value))\n```\n\n\n> 힌트 — 5장에서 배운 「`input()` 은 언제나 문자열」과 같습니다."
+    },
+    {
+     "t": "quiz",
+     "cid": "c091",
+     "no": 8,
+     "q": "온도 변환기의 함수입니다. ㉠, ㉡에 알맞은 것을 쓰시오.",
+     "body": "(e1 에 화씨를 넣으면 e2 에 섭씨가 나온다. 섭씨 = (화씨 − 32) × 5 ÷ 9)\n\n```\ndef process():\n    fahrenheit = ㉠(e1.get())\n    celsius = ㉡\n    e2.delete(0, END)\n    e2.insert(0, f\"{celsius:.2f}\")\n```"
+    },
+    {
+     "t": "quiz",
+     "cid": "c092",
+     "no": 9,
+     "q": "다음 코드는 실행되지 않고 오류가 납니다. 오류의 이름과 이유를 쓰시오.",
+     "body": "```\nLabel(window, text=\"첫째\").pack()\nLabel(window, text=\"둘째\").grid(row=1, column=0)\n```\n\n*(4절의 `07_섞으면_오류.py` 를 실행해 확인해 보세요.)*"
+    },
+    {
+     "t": "quiz",
+     "cid": "c093",
+     "no": 10,
+     "q": "버튼의 배경을 초록색, 글자를 흰색으로 만들려고 합니다. 빈칸에 알맞은 옵션을 쓰시오.",
+     "body": "```\nbutton = Button(window, text=\"확인\", ________=\"green\", ________=\"white\")\n```"
+    },
+    {
+     "t": "quiz",
+     "cid": "c094",
+     "no": 11,
+     "q": "라디오 버튼 세 개 중 **하나만** 골라지게 하려면 어떻게 해야 하는지, 빈칸을 채우며 설명하시오.",
+     "body": "```\nchoice = IntVar()\nRadiobutton(window, text=\"Python\", variable=________, value=1).pack()\nRadiobutton(window, text=\"C\",      variable=________, value=2).pack()\nRadiobutton(window, text=\"Java\",   variable=________, value=3).pack()\n```"
+    },
+    {
+     "t": "quiz",
+     "cid": "c095",
+     "no": 12,
+     "q": "캔버스 좌표에 대한 설명으로 **옳은** 것은?",
+     "body": "",
+     "choices": [
+      "왼쪽 아래 꼭짓점이 (0, 0) 이고 y 는 위로 갈수록 커진다.",
+      "왼쪽 위 꼭짓점이 (0, 0) 이고 y 는 아래로 갈수록 커진다.",
+      "캔버스의 정중앙이 (0, 0) 이다.",
+      "좌표는 항상 0 이상 100 이하의 값만 쓸 수 있다."
+     ]
+    },
+    {
+     "t": "quiz",
+     "cid": "c096",
+     "no": 13,
+     "q": "캔버스에 **왼쪽 위가 (50, 30) 이고 너비 120, 높이 80** 인 사각형을 그리려고 합니다. 빈칸에 알맞은 숫자를 쓰시오.",
+     "body": "```\ncanvas.create_rectangle(50, 30, ________, ________, fill=\"blue\")\n```\n\n*(9번 절에서 이미 계산해 보았습니다.)*"
+    },
+    {
+     "t": "quiz",
+     "cid": "c097",
+     "no": 14,
+     "q": "다음 코드는 오류가 납니다. 오류의 이름과 이유를 쓰고 고치시오.",
+     "body": "```\ndef click():\n    print(\"눌렸습니다\")\n\nframe.bind(\"<Button-1>\", click)\n```\n\n\n> ⚠️ 이 오류는 **언제** 날까요? 창을 띄울 때일까요, 클릭할 때일까요?"
+    },
+    {
+     "t": "quiz",
+     "cid": "c098",
+     "no": 15,
+     "q": "다음 표의 빈칸에 알맞은 **이벤트 이름**을 쓰시오.",
+     "body": ""
+    },
+    {
+     "t": "quiz",
+     "cid": "c099",
+     "no": 16,
+     "q": "이름을 입력받아 인사하는 창을 만드시오.",
+     "body": "입력 칸에 이름을 넣고 **[인사]** 단추를 누르면 아래 라벨에 「○○○님, 안녕하세요!」가 나타나야 합니다.\n\n> 아래 칸에 코드를 쓰고 ▶ 실행으로 창을 확인한 뒤 **[확인]** 을 누르세요.",
+     "starter": "from tkinter import *\n\n# 여기에 코드를 쓰세요\n",
+     "file": "30_문제16_인사.py"
+    },
+    {
+     "t": "quiz",
+     "cid": "c101",
+     "no": 17,
+     "q": "캔버스(400×300)에 다음을 그리는 프로그램을 작성하시오.",
+     "body": "① 노란 배경 ② 중앙에 지름 100 인 원(빨강) ③ 원 아래에 「내가 그린 그림」이라는 글자\n\n> 힌트 — 중앙이 (200, 150) 이고 지름이 100 이면 감싸는 사각형은 (150, 100, 250, 200) 입니다.",
+     "starter": "from tkinter import *\n\n# 여기에 코드를 쓰세요\n",
+     "file": "31_문제17_그림.py"
+    },
+    {
+     "t": "quiz",
+     "cid": "c103",
+     "no": 18,
+     "q": "**[＋1]** 단추를 누르면 숫자가 1씩 늘어나고 **[초기화]** 단추를 누르면 0으로 돌아가는 계수기를 만드시오.",
+     "body": "(함수 밖의 변수를 함수 안에서 바꿔야 한다는 점에 주의합니다.)\n\n```\n[실행 결과]\n(처음)  0\n([＋1] 세 번)  3\n([초기화])  0\n```\n\n> 힌트 — `global` 을 쓰거나, 11절처럼 **클래스**로 만듭니다.",
+     "starter": "from tkinter import *\n\n# 여기에 코드를 쓰세요\n",
+     "file": "32_문제18_계수기.py"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "no": null,
+   "title": "마무리 체크리스트",
+   "blocks": [
+    {
+     "t": "md",
+     "cid": "c105",
+     "s": "스스로 표시해 봅시다. 체크하지 못한 것이 있으면 그 부분으로 돌아가 다시 실행해 보세요."
+    },
+    {
+     "t": "check",
+     "cid": "c105",
+     "items": [
+      "코랩에서는 tkinter 창이 **뜨지 않는다**는 것을 안다.",
+      "`.py` 파일로 저장해 내려받아 **IDLE 에서 F5** 로 실행해 봤다.",
+      "`Tk()` → 위젯 → 배치 → `mainloop()` 의 순서를 안다.",
+      "`pack()` 을 빠뜨리면 **오류 없이** 안 보인다는 것을 안다.",
+      "`pack`·`grid`·`place` 를 각각 써 봤다.",
+      "한 창에 `pack` 과 `grid` 를 섞으면 `TclError` 가 난다는 것을 확인했다.",
+      "`command=process` 와 `command=process()` 의 차이를 설명할 수 있다.",
+      "`Entry.get()` 이 **문자열**을 준다는 것을 안다.",
+      "캔버스의 `y` 가 **아래로 갈수록 커진다**는 것을 안다.",
+      "`bind` 로 연결하는 함수는 `event` 를 받아야 한다는 것을 안다."
+     ]
+    }
+   ]
+  }
+ ]
+}

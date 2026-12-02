@@ -7,16 +7,18 @@
  */
 import { h } from './dom.js';
 
-/** 한 줄 안의 꾸밈 — **굵게** · `코드` · *기울임* */
+/** 한 줄 안의 꾸밈 — **굵게** · `코드` · **`굵은 코드`** · *기울임* */
 export function inline(text) {
   const out = [];
-  const re = /\*\*([^*]+)\*\*|`([^`]+)`|\*([^*\n]+)\*/g;
+  // 굵은 코드를 맨 앞에서 잡는다 — 안 그러면 「**`get()`**」 의 별표 사이에 ` 가 끼어 별표가 글자 그대로 남는다
+  const re = /\*\*`([^`\n]+)`\*\*|\*\*([^*]+)\*\*|`([^`]+)`|\*([^*\n]+)\*/g;
   let last = 0, m;
   while ((m = re.exec(text))) {
     if (m.index > last) out.push(text.slice(last, m.index));
-    if (m[1] !== undefined) out.push(h('strong', {}, m[1]));
-    else if (m[2] !== undefined) out.push(h('code', {}, m[2]));
-    else out.push(h('em', {}, m[3]));
+    if (m[1] !== undefined) out.push(h('strong', {}, h('code', {}, m[1])));
+    else if (m[2] !== undefined) out.push(h('strong', {}, m[2]));
+    else if (m[3] !== undefined) out.push(h('code', {}, m[3]));
+    else out.push(h('em', {}, m[4]));
     last = m.index + m[0].length;
   }
   if (last < text.length) out.push(text.slice(last));

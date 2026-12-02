@@ -81,9 +81,39 @@ const wins = (id) => 세상.훑기(hosts[id]).filter((e) => e.classList.contains
 참('2절: 창 제목은 「나의 첫 프로그램」', wins('s2')[0] && wins('s2')[0].textContent.includes('나의 첫 프로그램'));
 참('6절: 다섯 단계 창이 모두 뜬다', wins('s6').length === 5);
 참('4절: 섞으면 오류 칸은 창이 뜨지 않는다 (세 칸만)', wins('s4').length === 3);
+
+// 2026-12-02 사용자 발견 — 가운데 단추를 눌러도 <Button-1> 함수가 불렸다(브라우저 단추 번호를 Tk 번호로 잘못 옮김)
+묶음('마우스 단추 — <Button-1> 은 왼쪽 단추에만');
+const { tkButton } = await import('../src/ui/window.js');
+확인('브라우저 단추 번호 → Tk 단추 번호 (왼쪽 · 가운데 · 오른쪽 · 덧단추 둘)', [0, 1, 2, 3, 4].map(tkButton), ['1', '2', '3', null, null]);
+const mcell = 세상.훑기(hosts.s10).find((e) => e.classList.contains('cell') && e.textContent.includes('23_마우스_bind.py'));
+const client = mcell && 세상.훑기(mcell).find((e) => e.classList.contains('tkw-client'));
+const frameEl = client && 세상.훑기(client).find((e) => e.classList.contains('tkx') && e._ref && e._ref() && e._ref().kind === 'Frame');
+참('10절 23_마우스_bind 의 가짜 창과 프레임을 찾았다', !!frameEl);
+if (frameEl) {
+  const out = () => 세상.훑기(mcell).find((e) => e.classList.contains('cell-out'));
+  const said = () => ((out() ? out().textContent : '').match(/에서 눌렸습니다/g) || []).length;
+  const press = (button) => {
+    const ev = { button, target: frameEl, clientX: 45, clientY: 60, pointerId: 1, preventDefault() {} };
+    client.fire('pointerdown', ev);
+    client.fire('pointerup', ev);
+  };
+  const n0 = said();
+  press(1);
+  확인('가운데 단추(휠)로 누르면 아무것도 찍히지 않는다', said(), n0);
+  press(2);
+  확인('오른쪽 단추로 눌러도 찍히지 않는다', said(), n0);
+  press(0);
+  확인('왼쪽 단추로 누르면 한 줄 찍힌다', said(), n0 + 1);
+  참('찍힌 좌표는 누른 자리 (45/1.5, 60/1.5) = 30 40', /30 40 에서 눌렸습니다/.test(out().textContent));
+}
 beginScreen();
 
 묶음('예제 모두 받기');
 const files = exampleFiles(book);
-확인('예제 파일 29개 (노트북의 %%writefile 칸)', files.length, 29);
+확인('예제 파일 30개 (노트북의 %%writefile 칸 29 + 이 앱이 덧붙인 리스트박스 고르기 1)', files.length, 30);
+참('덧붙인 예제도 zip 에 담긴다', files.some((f) => f.name === '19-2_리스트박스_고르기.py'));
+const s8host = hosts.s8;
+const lbBox = 세상.훑기(s8host).find((e) => e.classList && e.classList.contains('add-code'));
+참('8절의 덧붙인 예제 칸에 「이 앱에서 덧붙인 예제」 표시', !!lbBox && /덧붙인 예제/.test(lbBox.textContent));
 참('파일 이름이 모두 .py', files.every((f) => /\.py$/.test(f.name)));

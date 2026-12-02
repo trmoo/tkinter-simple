@@ -82,6 +82,9 @@ class WindowView {
       this.client.addEventListener('pointermove', (e) => this.onMove(e));
       this.client.addEventListener('pointerup', (e) => this.onUp(e));
       this.client.addEventListener('contextmenu', (e) => e.preventDefault());
+      // 가운데 단추(휠)를 누르면 브라우저가 「자동 스크롤」 을 켠다 — 가짜 창 안에서는 막는다
+      this.client.addEventListener('mousedown', (e) => { if (e.button === 1) e.preventDefault(); });
+      this.client.addEventListener('auxclick', (e) => e.preventDefault());
     }
     this.update(model);
   }
@@ -251,6 +254,8 @@ class WindowView {
     return { ref, m, x: Math.round((e.clientX - box.left) / k), y: Math.round((e.clientY - box.top) / k), el };
   }
   onDown(e) {
+    const button = tkButton(e.button);
+    if (!button) return;               // 뒤로·앞으로 같은 덧단추는 Tk 단추가 아니다
     if (e.target.tagName === 'INPUT' && e.button === 0) {
       const t = this.hit(e);
       this.desk.mouse(t.ref, { type: 'ButtonPress', detail: '1', x: t.x, y: t.y });
@@ -262,7 +267,7 @@ class WindowView {
     const now = Date.now();
     const same = this.lastDown && this.lastDown.ref === t.ref && now - this.lastDown.at < 450;
     this.lastDown = { ref: t.ref, at: now, count: same ? this.lastDown.count + 1 : 1 };
-    this.drag = { ref: t.ref, el: t.el, button: e.button === 2 ? '3' : '1' };
+    this.drag = { ref: t.ref, el: t.el, button };
     try { this.client.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
     const ev = { type: 'ButtonPress', detail: this.drag.button, x: t.x, y: t.y, count: this.lastDown.count };
     if (t.m && t.m.kind === 'Listbox') ev.index = Math.floor((t.y - t.m.bd - t.m.hl) / t.m.rowH);
@@ -292,6 +297,16 @@ class WindowView {
     const inside = x >= 0 && y >= 0 && x < (m ? m.w : this.model.w) && y < (m ? m.h : this.model.h);
     this.desk.mouse(d.ref, { type: 'ButtonRelease', detail: d.button, x, y, inside });
   }
+}
+
+/**
+ * 브라우저의 마우스 단추 번호(e.button) → Tk 의 단추 번호(<Button-1> 의 1)
+ *   0 왼쪽 → '1' · 1 가운데(휠) → '2' · 2 오른쪽 → '3'   (윈도의 Tk 와 같다. 그 밖의 덧단추는 null)
+ * ⚠ 예전에는 「오른쪽이 아니면 모두 1」 이라 가운데 단추를 눌러도 <Button-1> 함수가 불렸다
+ *   (2026-12-02 사용자가 23_마우스_bind 에서 찾음. 진짜 Tk 는 <Button-1> 을 왼쪽 단추에만 부른다)
+ */
+export function tkButton(domButton) {
+  return { 0: '1', 1: '2', 2: '3' }[domButton] || null;
 }
 
 /** 캔버스 도형 하나 그리기 (SVG) — Tk 의 좌표 그대로 */

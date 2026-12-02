@@ -16,7 +16,9 @@ const quizzes = blocks.filter((b) => b.t === 'quiz');
 묶음('노트북 자료');
 확인('절 차례', book.sections.map((s) => s.id),
   ['start', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10', 's11', 's12', 'files', 'quiz', 'end']);
-확인('코드 칸 수 (tkinter 30 + 보통 파이썬 4)', [codes.filter((b) => b.mode === 'tk').length, codes.filter((b) => b.mode === 'py').length], [30, 4]);
+const nbCodes = codes.filter((b) => !b.add);   // 노트북에서 온 칸 (이 앱이 덧붙인 예제는 따로 센다)
+확인('코드 칸 수 (tkinter 30 + 보통 파이썬 4)', [nbCodes.filter((b) => b.mode === 'tk').length, nbCodes.filter((b) => b.mode === 'py').length], [30, 4]);
+확인('이 앱이 덧붙인 코드 칸 — 리스트박스 고르기 하나', codes.filter((b) => b.add).map((b) => [b.cid, b.file]), [['x-lb', '19-2_리스트박스_고르기.py']]);
 확인('확인 문제 번호', quizzes.map((q) => q.no), Array.from({ length: 18 }, (_, i) => i + 1));
 확인('마무리 체크리스트 10개', blocks.find((b) => b.t === 'check').items.length, 10);
 참('예제 파일 이름이 겹치지 않는다', new Set(codes.filter((b) => b.file).map((b) => b.file)).size === codes.filter((b) => b.file).length);

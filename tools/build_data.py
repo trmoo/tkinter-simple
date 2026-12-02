@@ -38,6 +38,119 @@ START_NOTE = """### 이 앱에서는 창이 바로 뜹니다
 > ⚠️ 가짜 창은 진짜 tkinter 와 같은 모습이 되도록 맞추었지만, 글꼴이나 몇 픽셀의 크기는 컴퓨터마다 다를 수 있습니다.
 > 마지막 확인은 IDLE 에서 해 보세요."""
 
+# ── 이 앱에서 덧붙이는 것 — 칸 번호 → (이 글 바로 뒤에, [덩이, …]) ─────────────────────
+# 노트북에 없는 설명이므로 화면에 「이 앱에서 덧붙인 설명」 이라고 밝힌다(덩이마다 add: True).
+# 2026-12-02 사용자 요청 — 「16진수로 색상 표현하는 것을 좀 더 설명하고, 색을 고르면 색상 코드가 나오게」
+HEX_NOTE = """#### 16진수로 색을 나타내는 방법
+
+화면의 색은 **빛의 세 가지 색** — 빨강(**R**ed) · 초록(**G**reen) · 파랑(**B**lue) — 을 섞어서 만듭니다.
+세 빛의 세기를 각각 **0 ~ 255** 사이의 수로 정하면 색 하나가 정해집니다.
+
+`"#FF8800"` 은 `#` 뒤에 **16진수 두 자리씩 세 덩이**를 붙인 것입니다.
+
+| `#` | `FF` | `88` | `00` |
+|---|---|---|---|
+| 「16진수 색입니다」 표시 | 빨강 빛 **255** | 초록 빛 **136** | 파랑 빛 **0** |
+
+빨강을 가득, 초록을 반쯤 섞고 파랑은 넣지 않았으니 **주황**이 됩니다.
+
+#### 16진수 두 자리 읽기
+
+16진수는 0 ~ 9 다음에 `A`(10) · `B`(11) · `C`(12) · `D`(13) · `E`(14) · `F`(15) 를 씁니다.
+두 자리 수는 **(앞자리 × 16) + 뒷자리** 로 읽습니다.
+
+```
+FF = 15 × 16 + 15 = 255    ← 가장 센 빛
+88 =  8 × 16 +  8 = 136
+00 =  0 × 16 +  0 =   0    ← 빛이 없음
+```
+
+두 자리면 `00` ~ `FF`, 곧 0 ~ 255 를 모두 나타낼 수 있습니다. (2진수로 8비트 = 1바이트입니다)
+
+| 16진수 | 빨강 · 초록 · 파랑 | 색 |
+|---|---|---|
+| `#FF0000` | 255 · 0 · 0 | 빨강 |
+| `#00FF00` | 0 · 255 · 0 | 밝은 초록 |
+| `#0000FF` | 0 · 0 · 255 | 파랑 |
+| `#FFFF00` | 255 · 255 · 0 | 노랑 (빨강 빛 + 초록 빛) |
+| `#FFFFFF` | 255 · 255 · 255 | 흰색 (세 빛을 모두 가득) |
+| `#000000` | 0 · 0 · 0 | 검정 (빛이 하나도 없음) |
+| `#808080` | 128 · 128 · 128 | 회색 (세 값이 같으면 회색) |
+
+> 💡 물감은 섞을수록 어두워지지만 **빛은 섞을수록 밝아집니다.** 그래서 세 빛을 모두 `FF` 로 채우면 흰색이 됩니다.
+
+> ⚠️ tkinter 의 `"green"` 은 `#00FF00` 이 아니라 `#008000` **(조금 어두운 초록)** 입니다. 밝은 초록을 원하면 `"lime"` 이나 `"#00FF00"` 을 쓰세요.
+> 이름이 떠오르지 않는 색도 16진수로는 정확히 줄 수 있습니다.
+
+> ⚠️ `#` 을 빠뜨리고 `bg="FF8800"` 이라고 쓰면 tkinter 가 색 **이름**으로 읽어 `TclError: unknown color name "FF8800"` 오류가 납니다.
+> 대문자·소문자는 가리지 않습니다. `"#ff8800"` 도 같은 색입니다."""
+
+# 2026-12-02 사용자 질문 — 「리스트박스는 뭘 골라서 변수에 저장해 놓고 기능을 수행하는 게 없어?」
+# 노트북의 19_리스트박스 는 목록을 채우기만 한다. 고른 것을 꺼내(curselection → get) 변수에 담아 쓰는 예제를 덧붙인다.
+LB_NOTE = """#### 고른 것을 꺼내 쓰기
+
+목록에서 **무엇을 골랐는지**는 두 걸음으로 꺼냅니다.
+
+| 메서드 | 돌려주는 것 | 예 |
+|---|---|---|
+| `lb.curselection()` | 고른 줄의 **번호**들 (튜플) | `(1,)` — 아무것도 안 골랐으면 빈 튜플 `()` |
+| `lb.get(번호)` | 그 줄의 **글자** | `lb.get(1)` → `"C"` |
+
+줄 번호는 리스트처럼 **0부터** 셉니다. 꺼낸 글자를 **변수에 담아 두면** 그 뒤로는 보통 문자열처럼 마음대로 쓸 수 있습니다.
+
+아래 예제는 고른 언어를 `lang` 변수에 담은 뒤, **10장의 딕셔너리**에서 그 언어의 설명을 찾아 라벨에 보여 줍니다.
+목록에서 하나를 누르고 **[고르기]** 를 눌러 보세요."""
+
+LB_CODE = '''from tkinter import *
+
+info = {"Python": "배우기 쉽고 쓰임새가 넓은 언어",
+        "C": "빠르고 컴퓨터 하드웨어에 가까운 언어",
+        "Java": "여러 운영체제에서 같은 프로그램이 도는 언어",
+        "Swift": "아이폰 앱을 만드는 언어"}
+
+def choose():
+    sel = lb.curselection()      # 고른 줄의 번호들 — 예: (1,)
+    if not sel:                  # 아무것도 안 골랐으면 빈 튜플 ()
+        result.config(text="먼저 목록에서 하나를 누르세요")
+        return
+    lang = lb.get(sel[0])        # 그 줄의 글자를 변수에 담는다 — 예: "C"
+    result.config(text=lang + " : " + info[lang])
+
+window = Tk()
+lb = Listbox(window, height=4)
+lb.pack()
+for name in ["Python", "C", "Java", "Swift"]:
+    lb.insert(END, name)
+Button(window, text="고르기", command=choose).pack()
+result = Label(window, text="목록에서 하나를 누르고 [고르기]")
+result.pack()
+window.mainloop()
+'''
+
+LB_TRY = """> ✏️ **직접 해 보기**
+> 1. `info` 딕셔너리와 `for` 줄의 목록에 언어를 하나 더 넣어 보세요. (두 곳에 **같은 이름**으로!)
+> 2. `if not sel:` 부터 `return` 까지 세 줄을 지우고, **아무것도 고르지 않은 채** [고르기] 를 눌러 보세요.
+>    빈 튜플 `()` 에서 `sel[0]` 을 꺼내려 해 터미널에 `IndexError` 가 쌓입니다. 그래서 먼저 확인하는 것입니다.
+
+> 📌 단추 없이 **누르자마자** 바뀌게 하려면 `lb.bind("<<ListboxSelect>>", 함수)` 를 씁니다.
+> `bind` 와 `event` 는 10절에서 배웁니다."""
+
+# 코드 칸 바로 뒤에 덧붙이는 것 — 칸 번호 → [덩이, …]
+ADD_AFTER = {
+    53: [
+        {'t': 'md', 'cid': 'x-lb-note', 'add': True, 's': LB_NOTE},
+        {'t': 'code', 'cid': 'x-lb', 'add': True, 'mode': 'tk', 'file': '19-2_리스트박스_고르기.py', 's': LB_CODE, 'window': True},
+        {'t': 'md', 'cid': 'x-lb-try', 'add': True, 's': LB_TRY},
+    ],
+}
+
+ADD = {
+    43: ('`"#FF8800"` 처럼 **16진수**로 줄 수 있습니다.', [
+        {'t': 'md', 'cid': 'x-hex', 'add': True, 's': HEX_NOTE},
+        {'t': 'color', 'cid': 'x-color', 'add': True},
+    ]),
+}
+
 FIX = {
     0: [
         ('# 13장. tkinter로 창이 있는 프로그램 만들기\n\n**고등학교 정보 · 파이썬 실습 자료집**\n\n'
@@ -102,6 +215,27 @@ def main():
             src = src.replace(old, new)
         return src
 
+    added = set()
+
+    def put_md(sec, i, cid, text):
+        """글 칸 하나를 넣는다. ADD 표에 있으면 표시한 글 바로 뒤에서 갈라 덧붙일 덩이를 끼운다."""
+        rule = ADD.get(i)
+        if rule is None:
+            sec['blocks'].append({'t': 'md', 'cid': cid, 's': text})
+            return
+        mark, extra = rule
+        k = text.find(mark)
+        if k < 0:
+            raise SystemExit(f'⚠ {i}번 칸에서 덧붙일 자리를 찾지 못했습니다 — 노트북이 바뀌었나요?\n   찾은 글: {mark[:80]!r}')
+        added.add(i)
+        k += len(mark)
+        head, tail = text[:k].strip('\n'), text[k:].strip('\n')
+        if head:
+            sec['blocks'].append({'t': 'md', 'cid': cid, 's': head})
+        sec['blocks'].extend(extra)
+        if tail:
+            sec['blocks'].append({'t': 'md', 'cid': cid + 'b', 's': tail})
+
     sections = []
     sec = {'id': 'start', 'no': None, 'title': '시작', 'blocks': []}
     sections.append(sec)
@@ -139,7 +273,7 @@ def main():
                     sec['blocks'].append({'t': 'check', 'cid': cid, 'items': items})
                     continue
                 if rest:
-                    sec['blocks'].append({'t': 'md', 'cid': cid, 's': rest})
+                    put_md(sec, i, cid, rest)
                 if sec['id'] == 'files':
                     sec['blocks'].append({'t': 'zip', 'cid': cid})
                 continue
@@ -155,7 +289,7 @@ def main():
                     quiz['body'] = '\n'.join(l for l in lines if l not in marks).strip('\n')
                 sec['blocks'].append(quiz)
                 continue
-            sec['blocks'].append({'t': 'md', 'cid': cid, 's': body.strip('\n')})
+            put_md(sec, i, cid, body.strip('\n'))
         else:
             file = None
             code = src
@@ -173,10 +307,17 @@ def main():
             if mode == 'tk':
                 block['window'] = bool(re.search(r'\bTk\s*\(\s*\)', code))
             sec['blocks'].append(block)
+            if i in ADD_AFTER:
+                added.add(i)
+                sec['blocks'].extend(ADD_AFTER[i])
 
     missing = sorted(set(FIX) - used)
     if missing:
         raise SystemExit(f'⚠ 고칠 칸 {missing} 을(를) 쓰지 않았습니다 — 노트북 칸 번호가 바뀌었나요?')
+    if (set(ADD) | set(ADD_AFTER)) - added:
+        raise SystemExit(f'⚠ 덧붙일 칸 {sorted((set(ADD) | set(ADD_AFTER)) - added)} 을(를) 쓰지 않았습니다 — 노트북 칸 번호가 바뀌었나요?')
+    if '19_리스트박스.py' not in text_of(cells[53]):
+        raise SystemExit('⚠ 53번 칸이 19_리스트박스.py 가 아닙니다 — 리스트박스 예제를 덧붙일 자리가 바뀌었나요?')
 
     out = {'title': '13장. tkinter로 창이 있는 프로그램 만들기', 'source': os.path.basename(NOTEBOOK), 'sections': sections}
     with open(OUT, 'w', encoding='utf-8', newline='\n') as f:

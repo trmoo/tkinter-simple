@@ -1,6 +1,7 @@
 /*! 🪟 tkinter 기초 실습 — © 2026 티쳐무 · 모든 권리 보유
  *  절 하나를 그린다 — 노트북의 글 칸 · 코드 칸을 차례대로.
- *    md     설명 글
+ *    md     설명 글 (add: true 면 노트북에 없는 — 이 앱에서 덧붙인 설명. 그렇다고 밝혀 그린다)
+ *    color  🎨 색 고르기 → 색상 코드 (7절, 이 앱에서 덧붙인 도구)
  *    code   코드 칸 (tkinter 는 가짜 창까지)
  *    zip    예제 파일 모두 받기
  *    quiz   확인 문제 한 문항
@@ -11,6 +12,7 @@ import { md, inline } from '../ui/md.js';
 import { runBox } from '../ui/run.js';
 import { downloadZip } from '../ui/files.js';
 import { quizBlock, quizScore } from './quiz.js';
+import { colorTool } from './color.js';
 import { store, save } from '../store.js';
 
 /** 예제 파일 전부 — 고친 칸은 고친 코드로 */
@@ -47,14 +49,16 @@ export function renderSection(sec, { book, go, onProgress }) {
   }
 
   for (const b of sec.blocks) {
-    if (b.t === 'md') parts.push(h('div', { class: 'md' }, ...md(b.s)));
+    if (b.t === 'md' && b.add) parts.push(h('div', { class: 'md addbox' }, h('div', { class: 'add-tag' }, '➕ 이 앱에서 덧붙인 설명'), ...md(b.s)));
+    else if (b.t === 'md') parts.push(h('div', { class: 'md' }, ...md(b.s)));
+    else if (b.t === 'color') parts.push(colorTool());
     else if (b.t === 'code') {
       const box = runBox(b, {
         initial: store.code[b.cid] ?? null,
         onChange: (t) => { if (t == null) delete store.code[b.cid]; else store.code[b.cid] = t; save(); },
         onRun: () => { if (!store.ran[b.cid]) { store.ran[b.cid] = true; save(); onProgress(); } },
       });
-      parts.push(box.el);
+      parts.push(b.add ? h('div', { class: 'addbox add-code' }, h('div', { class: 'add-tag' }, '➕ 이 앱에서 덧붙인 예제'), box.el) : box.el);
     } else if (b.t === 'zip') parts.push(zipBox(book));
     else if (b.t === 'quiz') parts.push(quizBlock(b, { go, onScore: () => { paintScore(); onProgress(); } }));
     else if (b.t === 'check') parts.push(checkList(b));

@@ -30,7 +30,22 @@ const ACTIONS = {
   // 계산기 — 단추는 만든 차례대로 .!button(7) … : 7 + 8 = → 15, 그다음 C
   '29_계산기.py': [{ do: 'invoke', path: '.!button' }, { do: 'invoke', path: '.!button19' }, { do: 'invoke', path: '.!button2' },
     { do: 'invoke', path: '.!button18' }],
+  // 이 앱이 덧붙인 예제 — 「C」(1번 줄)를 고르고 [고르기]
+  '19-2_리스트박스_고르기.py': [{ do: 'select', path: '.!listbox', index: 1 }, { do: 'invoke', path: '.!button' }],
 };
+
+/** 덧붙인 리스트박스 예제의 다른 갈래 — 안 고르고 누르기 · 「직접 해 보기」 2번(확인 세 줄을 지우면 IndexError) */
+function listboxExtras() {
+  const lb = book.sections.flatMap((s) => s.blocks).find((b) => b.cid === 'x-lb');
+  if (!lb) return [];
+  const noCheck = lb.s.replace(/ {4}if not sel:.*\n.*\n {8}return\n/, '');
+  if (noCheck === lb.s) throw new Error('리스트박스 예제에서 「if not sel:」 세 줄을 찾지 못했습니다');
+  return [
+    { name: '19-2 리스트박스 — 안 고르고 누름', src: lb.s, actions: [{ do: 'invoke', path: '.!button' }] },
+    { name: '19-2 리스트박스 — Swift 고름', src: lb.s, actions: [{ do: 'select', path: '.!listbox', index: 3 }, { do: 'invoke', path: '.!button' }] },
+    { name: '19-2 리스트박스 — 확인 세 줄을 지우고 안 고르고 누름', src: noCheck, actions: [{ do: 'invoke', path: '.!button' }] },
+  ];
+}
 
 /** 확인 문제 모범 답안의 동작 */
 const SOLUTION_ACTIONS = {
@@ -48,6 +63,12 @@ export async function cases() {
         out.push({ name: b.file || b.cid, src: b.s, actions: ACTIONS[b.file] || [] });
       }
     }
+  }
+  out.push(...listboxExtras());
+  // <Button-1> 은 왼쪽 단추에만 — 가운데(2) · 오른쪽(3) 단추로 누르면 아무것도 찍히지 않아야 한다 (2026-12-02 사용자 발견)
+  const bind = book.sections.flatMap((s) => s.blocks).find((b) => b.file === '23_마우스_bind.py');
+  for (const [n, what] of [['2', '가운데'], ['3', '오른쪽']]) {
+    out.push({ name: `23 마우스 bind — ${what} 단추`, src: bind.s, actions: [{ do: 'event', path: '.!frame', seq: `<Button-${n}>`, opts: { x: 30, y: 40 } }] });
   }
   for (const [no, actions] of Object.entries(SOLUTION_ACTIONS)) {
     out.push({ name: `확인 문제 ${no}번 모범 답안`, src: QUIZ[no].solution, actions });

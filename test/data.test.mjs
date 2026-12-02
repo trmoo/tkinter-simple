@@ -21,6 +21,8 @@ const nbCodes = codes.filter((b) => !b.add);   // 노트북에서 온 칸 (이 �
 확인('이 앱이 덧붙인 코드 칸 — 리스트박스 고르기 하나', codes.filter((b) => b.add).map((b) => [b.cid, b.file]), [['x-lb', '19-2_리스트박스_고르기.py']]);
 확인('확인 문제 번호', quizzes.map((q) => q.no), Array.from({ length: 18 }, (_, i) => i + 1));
 확인('마무리 체크리스트 10개', blocks.find((b) => b.t === 'check').items.length, 10);
+참('10절 「키보드로 도형 움직이기」 앞에 [심화] (2026-12-02 사용자 지시)',
+  book.sections.find((s) => s.id === 's10').blocks.some((b) => b.t === 'md' && b.s.startsWith('### [심화] 키보드로 도형 움직이기')));
 참('예제 파일 이름이 겹치지 않는다', new Set(codes.filter((b) => b.file).map((b) => b.file)).size === codes.filter((b) => b.file).length);
 참('%%writefile 줄이 코드에 남지 않았다', codes.every((b) => !b.s.includes('%%writefile')));
 // 코랩 전용 칸(압축 · files.download)은 들어오지 않았다

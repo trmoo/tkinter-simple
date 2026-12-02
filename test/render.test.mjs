@@ -109,6 +109,54 @@ if (frameEl) {
 }
 beginScreen();
 
+// 2026-12-02 사용자 질문 — 「계수기 2개를 만들면 창 2개가 나오고 마우스로 옮길 수 있어야 하지 않나」
+// 창이 둘 뜨는 코드(mainloop 를 맨 끝에서 한 번)로 띄워, 제목 줄을 끌어 옮겨 본다
+묶음('가짜 창 끌어 옮기기');
+const { runBox } = await import('../src/ui/run.js');
+const TWO = 'from tkinter import *\n\nclass CounterApp:\n    def __init__(self):\n        self.count = 0\n        self.window = Tk()\n'
+  + '        self.label = Label(self.window, text="0")\n        self.label.pack()\n        Button(self.window, text="+1", command=self.plus).pack()\n\n'
+  + '    def plus(self):\n        self.count += 1\n        self.label["text"] = str(self.count)\n\n'
+  + 'ca1 = CounterApp()\nca2 = CounterApp()\nca1.window.mainloop()\n';
+const twoBox = runBox({ t: 'code', cid: 'test-two', mode: 'tk', file: null, s: TWO, window: true }, { initial: null, onChange() {}, onRun() {} });
+const twoHost = document.createElement('div');
+twoHost.append(twoBox.el);
+click(buttons(twoHost, '▶ 실행')[0]);
+await new Promise((r) => setTimeout(r, 300));
+const tw = () => 세상.훑기(twoHost).filter((e) => e.classList.contains('tkw') && e.classList.contains('movable'));
+확인('계수기 둘 (mainloop 는 맨 끝에 한 번) → 창 둘', tw().length, 2);
+if (tw().length === 2) {
+  const w2 = tw()[1];
+  const bar = 세상.훑기(w2).find((e) => e.classList.contains('tkw-title'));
+  const px = (v) => parseFloat(v || '0');
+  const moved = (w) => [Math.round(px(w.style.left) - l0), Math.round(px(w.style.top) - t0)];   // 소수 끝자리 흔들림은 버린다
+  const [l0, t0] = [px(w2.style.left), px(w2.style.top)];
+  const drag = (x0, y0, x1, y1) => {
+    bar.fire('pointerdown', { button: 0, target: bar, clientX: x0, clientY: y0, pointerId: 2, preventDefault() {} });
+    bar.fire('pointermove', { button: 0, target: bar, clientX: x1, clientY: y1, pointerId: 2 });
+    bar.fire('pointerup', { button: 0, target: bar, clientX: x1, clientY: y1, pointerId: 2 });
+  };
+  drag(100, 10, 90, 30);
+  확인('제목 줄을 끌면 마우스가 움직인 만큼 창이 옮겨진다 (←10 · ↓20)', moved(w2), [-10, 20]);
+  참('끈 창이 맨 앞으로 온다', Number(w2.style.zIndex) > Number(tw()[0].style.zIndex || 0));
+  // 옮긴 창의 [+1] 을 눌러 다시 그려져도 그 자리에 있는가
+  const wClient = 세상.훑기(w2).find((e) => e.classList.contains('tkw-client'));
+  const plusEl = 세상.훑기(w2).find((e) => e.classList.contains('tkx') && e._ref && e._ref() && e._ref().kind === 'Button');
+  wClient.fire('pointerdown', { button: 0, target: plusEl, clientX: 5, clientY: 5, pointerId: 3, preventDefault() {} });
+  wClient.fire('pointerup', { button: 0, target: plusEl, clientX: 5, clientY: 5, pointerId: 3 });
+  await new Promise((r) => setTimeout(r, 200));
+  참('옮긴 창의 [+1] 을 누르면 그 창의 수만 1', /\b1\b/.test(tw()[1].textContent) && /\b0\b/.test(tw()[0].textContent));
+  확인('다시 그려져도 옮긴 자리를 지킨다', moved(tw()[1]), [-10, 20]);
+  drag(100, 10, 5000, 5000);
+  참('바탕 화면 밖으로 끌어도 제목 줄이 바탕 화면 안에 남는다', px(tw()[1].style.left) <= 300 - 60 && px(tw()[1].style.top) < 200);
+  bar.fire('pointerdown', { button: 2, target: bar, clientX: 100, clientY: 10, pointerId: 4, preventDefault() {} });
+  bar.fire('pointermove', { button: 2, target: bar, clientX: 0, clientY: 0, pointerId: 4 });
+  참('오른쪽 단추로는 끌리지 않는다', !tw()[1].classList.contains('dragging'));
+  click(buttons(twoHost, '▶ 실행')[0]);
+  await new Promise((r) => setTimeout(r, 300));
+  확인('다시 실행하면 창은 처음 자리에서 뜬다', [px(tw()[1].style.left), px(tw()[1].style.top)], [l0, t0]);
+}
+beginScreen();
+
 묶음('예제 모두 받기');
 const files = exampleFiles(book);
 확인('예제 파일 30개 (노트북의 %%writefile 칸 29 + 이 앱이 덧붙인 리스트박스 고르기 1)', files.length, 30);

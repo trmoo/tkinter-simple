@@ -75,9 +75,16 @@ class WindowView {
     const bar = h('div', { class: 'tkw-title' },
       h('span', { class: 'tkw-icon', html: FEATHER }), this.titleText,
       h('span', { class: 'tkw-btns' }, h('span', { class: 'tkw-btn' }, '─'), h('span', { class: 'tkw-btn' }, '☐'), this.closeBtn));
-    this.el = h('div', { class: 'tkw' + (ghost ? ' ghost' : '') }, bar, h('div', { class: 'tkw-body' }, this.client, this.xray));
+    this.el = h('div', { class: 'tkw' + (ghost ? ' ghost' : '') + (interactive ? ' movable' : '') }, bar, h('div', { class: 'tkw-body' }, this.client, this.xray));
+    this.bar = bar;
     if (interactive) {
       this.closeBtn.addEventListener('click', (e) => { e.stopPropagation(); desk.close(this.model.ref); });
+      // 제목 줄을 끌면 창이 바탕 화면 위에서 움직인다 (진짜 창처럼). 창을 누르면 맨 앞으로 온다
+      bar.addEventListener('pointerdown', (e) => this.onBarDown(e));
+      bar.addEventListener('pointermove', (e) => this.onBarMove(e));
+      bar.addEventListener('pointerup', () => this.onBarUp());
+      bar.addEventListener('pointercancel', () => this.onBarUp());
+      this.client.addEventListener('pointerdown', () => desk.raise(this), true);
       this.client.addEventListener('pointerdown', (e) => this.onDown(e));
       this.client.addEventListener('pointermove', (e) => this.onMove(e));
       this.client.addEventListener('pointerup', (e) => this.onUp(e));
@@ -253,6 +260,30 @@ class WindowView {
     const k = box.width / w || 1;     // 무대 · 확대 배율을 걷어 내고 Tk 의 픽셀로
     return { ref, m, x: Math.round((e.clientX - box.left) / k), y: Math.round((e.clientY - box.top) / k), el };
   }
+  /* ── 제목 줄 끌기 — 창 옮기기 (Tk 프로그램에는 알리지 않는다: 진짜 창도 옮긴다고 함수가 불리지 않는다) ── */
+  onBarDown(e) {
+    if (e.button !== 0 || e.target.closest('.tkw-btn')) return;   // ✕ · ─ · ☐ 위에서는 끌지 않는다
+    e.preventDefault();
+    this.desk.raise(this);
+    const m = this.desk.moved.get(this.model.ref) || { dx: 0, dy: 0 };
+    this.barDrag = { x: e.clientX, y: e.clientY, dx: m.dx, dy: m.dy };
+    this.el.classList.add('dragging');
+    try { this.bar.setPointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+  }
+  onBarMove(e) {
+    const d = this.barDrag;
+    if (!d) return;
+    const k = this.desk.stageK || 1;          // 무대가 줄어 있으면 마우스가 움직인 만큼을 되돌려 셈한다
+    this.desk.moved.set(this.model.ref, { dx: d.dx + (e.clientX - d.x) / k, dy: d.dy + (e.clientY - d.y) / k });
+    this.desk.place(this);
+  }
+  onBarUp() {
+    if (!this.barDrag) return;
+    this.barDrag = null;
+    this.el.classList.remove('dragging');
+    this.desk.place(this);                    // 바탕 화면 밖으로 나간 만큼은 잘라 둔다
+  }
+
   onDown(e) {
     const button = tkButton(e.button);
     if (!button) return;               // 뒤로·앞으로 같은 덧단추는 Tk 단추가 아니다
@@ -369,8 +400,12 @@ export function createDesktop({ zoom = 'fit', xray = false, height = null, empty
   if (height) el.style.height = `${height}px`;
   const desk = {
     el, program: null, views: [], targetView: null, xrayOn: xray, zoomMode: zoom, target: null, lastSize: null,
+    moved: new Map(),      // 창(ref) → 학생이 제목 줄을 끌어 옮긴 만큼 { dx, dy } — 다시 그려도 그 자리를 지킨다
+    zTop: 1,
     show(program) {
       desk.program = program;
+      desk.moved = new Map();   // 새로 실행하면 창은 처음 자리에서 뜬다
+      desk.zTop = 1;
       if (desk.off) desk.off();
       desk.off = program ? program.on(() => desk.schedule()) : null;
       if (program) desk.offApp = program.app.on(() => desk.schedule());
@@ -458,16 +493,37 @@ export function createDesktop({ zoom = 'fit', xray = false, height = null, empty
         z = desk.zoomMode === 'fit' ? Math.max(0.3, Math.min(2.2, fitZ)) : Math.min(Number(desk.zoomMode), fit);
       }
       desk.zoom = z;
+      desk.stageK = stageK;
       el.dataset.zoom = String(z);
       const place = (v, i) => {
         v.el.style.transform = `scale(${z})`;
         const ww = (v.model.w + 2) * z;
-        v.el.style.left = `${Math.max(12, (W + 24 - ww) / 2) + i * 26 * z}px`;
-        v.el.style.top = `${12 + i * 26 * z}px`;
+        v.baseLeft = Math.max(12, (W + 24 - ww) / 2) + i * 26 * z;   // 처음 자리 — 여러 창은 비스듬히 겹쳐 놓는다
+        v.baseTop = 12 + i * 26 * z;
+        if (v.ghost) { v.el.style.left = `${v.baseLeft}px`; v.el.style.top = `${v.baseTop}px`; }
+        else desk.place(v);
       };
       desk.views.forEach(place);
       if (desk.targetView) place(desk.targetView, 0);
       return stageK;
+    },
+    /** 창 하나를 처음 자리 + 끌어 옮긴 만큼에 놓는다. 제목 줄이 늘 바탕 화면 안에 남아 다시 잡을 수 있게 자른다 */
+    place(v) {
+      const m = desk.moved.get(v.model.ref);
+      if (!m) { v.el.style.left = `${v.baseLeft}px`; v.el.style.top = `${v.baseTop}px`; return; }
+      const z = desk.zoom || 1;
+      const ww = (v.model.w + 2) * z;
+      const areaW = el.clientWidth || 600, areaH = el.clientHeight || 400;
+      const left = Math.min(Math.max(v.baseLeft + m.dx, 60 - ww), areaW - 60);
+      const top = Math.min(Math.max(v.baseTop + m.dy, 0), areaH - (TITLE_H + 4) * z);
+      if (!v.barDrag) { m.dx = left - v.baseLeft; m.dy = top - v.baseTop; }   // 손을 떼면 자른 자리를 기억한다
+      v.el.style.left = `${left}px`;
+      v.el.style.top = `${top}px`;
+    },
+    /** 누른 창을 맨 앞으로 */
+    raise(v) {
+      desk.zTop += 1;
+      v.el.style.zIndex = String(desk.zTop);
     },
     paintWaiting(models) {
       const wait = desk.xrayOn ? models.flatMap((m) => m.waiting) : [];

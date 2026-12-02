@@ -137,6 +137,9 @@ a { color: var(--accent); }
 .desk { flex: 1; min-height: 260px; border-radius: 6px; background: #e9edf2; border: 1px solid var(--line); }
 .desk-msg { color: var(--muted); font-weight: 600; font-size: 16px; }
 .tkw { box-shadow: 0 4px 14px rgba(20, 30, 50, .18); }
+.tkw.movable .tkw-title { cursor: grab; touch-action: none; }   /* 제목 줄을 끌어 창을 옮긴다 (window.js) */
+.tkw.dragging .tkw-title { cursor: grabbing; }
+.tkw.dragging { box-shadow: 0 10px 28px rgba(20, 30, 50, .3); }
 
 /* 알림 줄 */
 .note { margin: 10px 0; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--soft); font-size: 16.5px; }
